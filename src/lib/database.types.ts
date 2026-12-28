@@ -229,6 +229,47 @@ export type PublicRestaurantInfo = {
   privacy_policy_text: string | null;
 };
 
+export type PublicLocation = {
+  id: string;
+  name: string;
+  description: string | null;
+  max_capacity: number;
+  sort_order: number;
+};
+
+export type AvailableSlot = {
+  slot_time: string;
+  location_id: string;
+  location_name: string;
+  available: boolean;
+  reason_code: string;
+  reason_message: string;
+  remaining_guests: number;
+};
+
+export type MonthAvailabilityDay = {
+  day_date: string;
+  status: 'available' | 'low' | 'full' | 'closed';
+  available_slots: number;
+  total_slots: number;
+  availability_pct: number;
+};
+
+export type ReservationRpcResponse = {
+  ok: boolean;
+  duplicate?: boolean;
+  code?: string;
+  message?: string;
+  id?: string;
+  protocol?: string;
+  date?: string;
+  time?: string;
+  party_size?: number;
+  location_name?: string;
+  status?: ReservationStatus;
+  expires_at?: string | null;
+};
+
 type TableDef<Row, Insert = Partial<Row>, Update = Partial<Row>> = {
   Row: Row;
   Insert: Insert;
@@ -257,6 +298,82 @@ export interface Database {
       get_public_restaurant_info: {
         Args: { p_slug?: string };
         Returns: PublicRestaurantInfo[];
+      };
+      get_public_locations: {
+        Args: { p_restaurant_id: string };
+        Returns: PublicLocation[];
+      };
+      get_available_slots: {
+        Args: {
+          p_restaurant_id: string;
+          p_date: string;
+          p_party_size: number;
+          p_location_id?: string | null;
+        };
+        Returns: AvailableSlot[];
+      };
+      get_month_availability: {
+        Args: {
+          p_restaurant_id: string;
+          p_year: number;
+          p_month: number;
+          p_party_size?: number;
+          p_location_id?: string | null;
+        };
+        Returns: MonthAvailabilityDay[];
+      };
+      create_public_reservation: {
+        Args: {
+          p_restaurant_id: string;
+          p_date: string;
+          p_time: string;
+          p_party_size: number;
+          p_location_id: string;
+          p_customer_name: string;
+          p_customer_phone: string;
+          p_customer_email?: string | null;
+          p_notes?: string | null;
+          p_idempotency_key?: string | null;
+          p_lgpd_consent?: boolean;
+        };
+        Returns: ReservationRpcResponse;
+      };
+      admin_create_reservation: {
+        Args: {
+          p_restaurant_id: string;
+          p_date: string;
+          p_time: string;
+          p_party_size: number;
+          p_location_id: string;
+          p_customer_name: string;
+          p_customer_phone: string;
+          p_customer_email?: string | null;
+          p_notes?: string | null;
+          p_duration_min?: number | null;
+          p_table_id?: string | null;
+          p_status?: string;
+        };
+        Returns: ReservationRpcResponse;
+      };
+      admin_approve_reservation: {
+        Args: { p_reservation_id: string };
+        Returns: ReservationRpcResponse;
+      };
+      admin_update_reservation: {
+        Args: {
+          p_reservation_id: string;
+          p_date: string;
+          p_time: string;
+          p_party_size: number;
+          p_location_id: string;
+          p_customer_name: string;
+          p_customer_phone: string;
+          p_customer_email?: string | null;
+          p_notes?: string | null;
+          p_duration_min?: number | null;
+          p_table_id?: string | null;
+        };
+        Returns: ReservationRpcResponse;
       };
     };
     Enums: Record<string, never>;

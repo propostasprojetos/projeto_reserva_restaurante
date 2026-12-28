@@ -2,6 +2,18 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.6.0] - 2026-12-28
+
+### Adicionado
+- Migration `20261228000004_availability_engine.sql` com o motor completo no PostgreSQL:
+  - `expire_pending_reservations`, `generate_reservation_protocol`, `get_peak_concurrent_guests` (sweep-line exato), `check_slot_availability`.
+  - RPCs públicas seguras (sem PII): `get_public_locations`, `get_available_slots`, `get_month_availability`, `create_public_reservation`.
+  - RPCs administrativas transacionais: `admin_create_reservation`, `admin_approve_reservation`, `admin_update_reservation`.
+  - Controle de concorrência com `pg_advisory_xact_lock` e idempotência por `idempotency_key`.
+- Página `/admin/regras` com ativação/desativação individual de cada regra e resumo de regras ativas.
+- Avaliador TypeScript puro (`availability-evaluator.ts`) e 8 novos testes cobrindo os Exemplos A, B, C, sweep-line, expiração, exceções por data, bloqueios e capacidade por localização.
+- Tipagem completa das RPCs em `src/lib/database.types.ts`.
+
 ## [0.5.0] - 2026-12-28
 
 ### Adicionado

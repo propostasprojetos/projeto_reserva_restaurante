@@ -3,15 +3,16 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 5: Horários de Funcionamento** — concluída e validada com `typecheck`/`build`. Pronto para iniciar a **Etapa 6: Motor de Disponibilidade** (regras flexíveis, exceções, advisory lock e testes dos casos A, B e C).
+**Etapa 6: Motor de Disponibilidade** — concluída no código, com **13/13 testes unitários passando**, `typecheck` e `build` OK. Pendente apenas aplicar a migration `20261228000004_availability_engine.sql` no SQL Editor do Supabase.
 
 ## Etapas Concluídas / Em Andamento
 
 - [x] **Etapa 1:** Análise do legado, limpeza, estrutura React+Vite+TS+Tailwind, UI base, layouts e 6 docs
 - [x] **Etapa 2:** Migrations `000001` e `000002`, Supabase `db_reserva_mesas` configurado, Vercel (`donaivonereserva`) conectada e **login admin testado e funcionando**
-- [x] **Etapa 3:** Página `/admin/configuracoes` (Identidade/Logo/WhatsApp, Cores dinâmicas, Operação, LGPD), `audit_logs`, migration `000003` (Storage + RPC pública `get_public_restaurant_info`) e portal público conectado a **Dona Ivone Butiquim**
-- [x] **Etapa 4:** Página `/admin/localizacoes` com abas de **Localizações** e **Mesas Individuais (Modo B)**, KPIs, filtros, validação de reservas futuras ao desativar/arquivar e auditoria real
-- [x] **Etapa 5:** Página `/admin/horarios` com múltiplos turnos por dia, validação contra sobreposição, cópia rápida (ter–sex), modelo sugerido, duração/antecedência sincronizadas e prévia ao vivo dos horários
+- [x] **Etapa 3:** Página `/admin/configuracoes` + migration `000003` (Storage + RPC pública `get_public_restaurant_info`) + portal público **Dona Ivone Butiquim**
+- [x] **Etapa 4:** Página `/admin/localizacoes` (Localizações e Mesas Individuais Modo B)
+- [x] **Etapa 5:** Página `/admin/horarios` (múltiplos turnos por dia, validação contra sobreposição e prévia de horários)
+- [x] **Etapa 6:** Migration `000004` (motor SQL transacional com `pg_advisory_xact_lock`, sweep-line exato, expiração automática, idempotência e zero exposição de PII), página `/admin/regras` e testes dos cenários A, B e C
 
 ## Roteiro das 16 Etapas
 
@@ -20,7 +21,7 @@
 3. **[Concluída — aplicar migration 000003 se ainda não rodou]** Configurações do restaurante
 4. **[Concluída]** Localizações e mesas
 5. **[Concluída]** Horários de funcionamento
-6. **[Pendente]** Motor de disponibilidade
+6. **[Concluída — aplicar migration 000004]** Motor de disponibilidade
 7. **[Pendente]** Calendário público
 8. **[Pendente]** Formulário de reserva
 9. **[Pendente]** Gerenciamento de reservas
@@ -51,9 +52,12 @@
 
 ## Pendências / Bloqueios Atuais
 
-- **Migration `000003`:** executar `supabase/migrations/20261228000003_storage_and_settings.sql` no SQL Editor do Supabase (cria o bucket `restaurant-assets` para upload de logotipo, atualiza o nome para `Dona Ivone Butiquim` e cria a RPC pública `get_public_restaurant_info`).
+- **Migrations pendentes no SQL Editor do Supabase:**
+  - `supabase/migrations/20261228000003_storage_and_settings.sql` (caso ainda não aplicada)
+  - `supabase/migrations/20261228000004_availability_engine.sql` (motor de disponibilidade e RPCs transacionais)
 - **Observação de dependências:** `npm audit` reportou 4 alertas (1 moderado, 1 alto, 2 críticos) e aviso de `recharts@2.x` depreciado; revisar nas Etapas 14/16.
 
 ## Próximos Passos
 
-1. Iniciar a **Etapa 6: Motor de Disponibilidade** (migration SQL com RPCs transacionais, `pg_advisory_xact_lock`, regras ativáveis individualmente, exceções, pagina de configuração `/admin/regras` e testes dos cenários A, B e C).
+1. Aplicar a migration `000004` no SQL Editor do Supabase.
+2. Iniciar a **Etapa 7 (Calendário Público)** e **Etapa 8 (Formulário de Reserva)** conectando diretamente às RPCs `get_public_locations`, `get_month_availability`, `get_available_slots` e `create_public_reservation`.

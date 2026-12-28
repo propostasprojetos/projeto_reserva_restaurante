@@ -11,6 +11,7 @@ import { AdminResetPasswordPage } from '@/pages/admin/admin-reset-password-page'
 import { AdminSettingsPage } from '@/pages/admin/admin-settings-page';
 import { AdminLocationsPage } from '@/pages/admin/admin-locations-page';
 import { AdminSchedulePage } from '@/pages/admin/admin-schedule-page';
+import { AdminRulesPage } from '@/pages/admin/admin-rules-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
@@ -70,16 +71,7 @@ export function App() {
           />
           <Route path="localizacoes" element={<AdminLocationsPage />} />
           <Route path="horarios" element={<AdminSchedulePage />} />
-          <Route
-            path="regras"
-            element={
-              <AdminModulePlaceholderPage
-                title="Regras de Capacidade"
-                description="Limites flexíveis por dia, horário, reserva, simultaneidade e ativação individual."
-                stage="Etapa 6"
-              />
-            }
-          />
+          <Route path="regras" element={<AdminRulesPage />} />
           <Route
             path="bloqueios"
             element={
