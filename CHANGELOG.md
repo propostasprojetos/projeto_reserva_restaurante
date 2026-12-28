@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.15.0] - 2026-12-28
+
+### Adicionado
+- Testes unitários de `formatters.ts` (telefone BR, DDI internacional, data sem deslocamento de fuso, escape CSV contra formula injection) e `whatsapp.ts` (URL `wa.me`, telefone inválido, template padrão e personalizado).
+- 3 novos casos de borda em `availability-evaluator.test.ts` (máximo de reservas por horário, bloqueio parcial por horário e edição excluindo a própria reserva).
+- `TESTING_CHECKLIST.md` com o roteiro completo dos 20 cenários obrigatórios de homologação.
+
 ## [0.14.0] - 2026-12-28
 
 ### Adicionado

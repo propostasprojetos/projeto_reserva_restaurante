@@ -223,4 +223,69 @@ describe('Motor de Disponibilidade — Cenários obrigatórios', () => {
     expect(res.code).toBe('LOCATION_CAPACITY');
     expect(res.remainingGuests).toBe(5);
   });
+
+  it('Respeita limite máximo de reservas por horário de início', () => {
+    const res = evaluateSlotRules({
+      startMin: h(12),
+      durationMin: 120,
+      partySize: 2,
+      locationId: 'loc-a',
+      locationMaxCapacity: 40,
+      rules: {
+        ...BASE_RULES,
+        enableMaxReservationsPerDay: false,
+        enableMaxReservationsPerSlot: true,
+        maxReservationsPerSlot: 2,
+      },
+      reservations: [
+        { id: '1', locationId: 'loc-a', partySize: 4, startMin: h(12), endMin: h(14), status: 'confirmed' },
+        { id: '2', locationId: 'loc-a', partySize: 4, startMin: h(12), endMin: h(14), status: 'confirmed' },
+      ],
+    });
+    expect(res.available).toBe(false);
+    expect(res.code).toBe('MAX_RESERVATIONS_PER_SLOT');
+  });
+
+  it('Bloqueio parcial por horário afeta apenas intervalos sobrepostos', () => {
+    const blocked = evaluateSlotRules({
+      startMin: h(19),
+      durationMin: 120,
+      partySize: 2,
+      locationId: 'loc-a',
+      locationMaxCapacity: 40,
+      rules: BASE_RULES,
+      blocks: [{ locationId: null, startMin: h(18), endMin: h(20) }],
+      reservations: [],
+    });
+    expect(blocked.available).toBe(false);
+    expect(blocked.code).toBe('BLOCKED');
+
+    const allowed = evaluateSlotRules({
+      startMin: h(20),
+      durationMin: 120,
+      partySize: 2,
+      locationId: 'loc-a',
+      locationMaxCapacity: 40,
+      rules: BASE_RULES,
+      blocks: [{ locationId: null, startMin: h(18), endMin: h(20) }],
+      reservations: [],
+    });
+    expect(allowed.available).toBe(true);
+  });
+
+  it('Edição exclui a própria reserva ao revalidar capacidade', () => {
+    const res = evaluateSlotRules({
+      startMin: h(12),
+      durationMin: 120,
+      partySize: 20,
+      locationId: 'loc-a',
+      locationMaxCapacity: 20,
+      rules: { ...BASE_RULES, enableLocationCapacity: true },
+      excludeReservationId: '1',
+      reservations: [
+        { id: '1', locationId: 'loc-a', partySize: 18, startMin: h(12), endMin: h(14), status: 'confirmed' },
+      ],
+    });
+    expect(res.available).toBe(true);
+  });
 });

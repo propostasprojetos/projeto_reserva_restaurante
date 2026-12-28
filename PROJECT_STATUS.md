@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 14: Segurança e LGPD** — concluída no código, com **code-splitting (`React.lazy`)** nas rotas administrativas, página `/admin/auditoria`, canal de solicitação do titular em `/privacidade` e migration `000005` criada. Pendente aplicar `20261228000005_lgpd_and_security.sql` no SQL Editor do Supabase. Pronto para a **Etapa 15: Testes Completos**.
+**Etapa 15: Testes Completos** — suíte unitária expandida (**23/23 testes** cobrindo horários, regras A/B/C, bloqueios parciais, edição, formatadores, CSV seguro e WhatsApp), varredura de vazamentos limpa e checklist dos 20 cenários documentado em `TESTING_CHECKLIST.md`. Pronto para a **Etapa 16: Checklist Final de Publicação na Vercel**.
 
 ## Etapas Concluídas / Em Andamento
 
@@ -20,7 +20,8 @@
 - [x] **Etapa 11:** `/admin/bloqueios` (bloqueios com alerta de impacto + exceções por data)
 - [x] **Etapa 12:** `/admin` (KPIs, gráficos Recharts, CSV seguro) + `/admin/calendario` (dia/semana/mês)
 - [x] **Etapa 13:** Integração WhatsApp por link internacional e template configurável
-- [x] **Etapa 14:** Migration `000005`, `/admin/auditoria` (logs, solicitações LGPD, retenção/anonimização e checklist), formulário do titular em `/privacidade` e code-splitting das rotas admin
+- [x] **Etapa 14:** Migration `000005`, `/admin/auditoria`, canal LGPD em `/privacidade` e code-splitting
+- [x] **Etapa 15:** 23 testes unitários automatizados + `TESTING_CHECKLIST.md` (20 cenários obrigatórios) + scan de segurança/segredos limpo
 
 ## Roteiro das 16 Etapas
 
@@ -38,7 +39,7 @@
 12. **[Concluída]** Dashboard e relatórios (+ Calendário Admin)
 13. **[Concluída]** WhatsApp
 14. **[Concluída — aplicar migration 000005]** Segurança e LGPD
-15. **[Pendente]** Testes completos
+15. **[Concluída — homologação manual pendente]** Testes completos
 16. **[Pendente]** Publicação na Vercel
 
 ## Arquivos Criados na Etapa 1
@@ -65,5 +66,6 @@
 
 ## Próximos Passos
 
-1. Aplicar a migration `000005` no SQL Editor do Supabase.
-2. Iniciar a **Etapa 15: Testes Completos** (roteiro dos 20 cenários obrigatórios + testes automatizados adicionais de formatters/whatsapp/csv).
+1. Aplicar a migration `000005` no SQL Editor do Supabase (se ainda não aplicada).
+2. Executar a homologação manual dos 20 cenários em `TESTING_CHECKLIST.md` na Vercel (`donaivonereserva`).
+3. Após sua aprovação, encerrar com a **Etapa 16: Checklist Final de Publicação na Vercel**.
