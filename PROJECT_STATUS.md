@@ -3,18 +3,20 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 8: Formulário de Reserva** — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e enviada ao GitHub! O **fluxo público ponta a ponta** (consulta real → seleção → reserva → protocolo → WhatsApp) já está 100% funcional. Pronto para iniciar a **Etapa 9: Gerenciamento de Reservas (Painel Admin)**.
+**Etapa 9: Gerenciamento de Reservas** (e fluxo operacional da **Etapa 10: Aprovação Manual/Automática**) — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e enviada ao GitHub! Pronto para avançar à **Etapa 11: Bloqueios e Exceções**.
 
 ## Etapas Concluídas / Em Andamento
 
-- [x] **Etapa 1:** Análise do legado, limpeza, estrutura React+Vite+TS+Tailwind, UI base, layouts e 6 docs
-- [x] **Etapa 2:** Migrations `000001` e `000002`, Supabase `db_reserva_mesas` configurado, Vercel (`donaivonereserva`) conectada e **login admin testado e funcionando**
-- [x] **Etapa 3:** Página `/admin/configuracoes` + migration `000003` (Storage + RPC pública `get_public_restaurant_info`) + portal público **Dona Ivone Butiquim**
-- [x] **Etapa 4:** Página `/admin/localizacoes` (Localizações e Mesas Individuais Modo B)
-- [x] **Etapa 5:** Página `/admin/horarios` (múltiplos turnos por dia, validação contra sobreposição e prévia de horários)
-- [x] **Etapa 6:** Migration `000004` aplicada com sucesso (com fix `gen_random_uuid`), página `/admin/regras` e testes dos cenários A, B e C
-- [x] **Etapa 7:** Calendário público real (`AvailabilityCalendar`) com navegação mês/ano, indicadores acessíveis e filtros dinâmicos
-- [x] **Etapa 8:** Formulário público de reserva (`ReservationFormCard`) com validação Zod, máscara BR, honeypot anti-spam, consentimento LGPD, `idempotency_key`, persistência via `create_public_reservation` e tela de confirmação (`BookingSuccessCard`) com protocolo e link WhatsApp
+- [x] **Etapa 1:** Estrutura inicial independente, design system e documentação
+- [x] **Etapa 2:** Supabase `db_reserva_mesas`, migrations `000001`/`000002`, Vercel (`donaivonereserva`) e login real
+- [x] **Etapa 3:** `/admin/configuracoes` + migration `000003` + portal público **Dona Ivone Butiquim**
+- [x] **Etapa 4:** `/admin/localizacoes` (Localizações e Mesas Individuais Modo B)
+- [x] **Etapa 5:** `/admin/horarios` (múltiplos turnos por dia, validação e prévia)
+- [x] **Etapa 6:** Migration `000004` aplicada + `/admin/regras` + testes A/B/C
+- [x] **Etapa 7:** Calendário público real (`AvailabilityCalendar`)
+- [x] **Etapa 8:** Formulário público ponta a ponta, protocolo e WhatsApp
+- [x] **Etapa 9:** `/admin/reservas` completo (busca, filtros, ordenação, paginação, criação/edição transacional, aprovação com revalidação, cancelamento com motivo, comparecimento/no-show, WhatsApp e histórico)
+- [x] **Etapa 10:** Modos automático e manual (`approval_mode`), expiração automática via `expire_pending_reservations` e revalidação sob lock na aprovação já integrados nas Etapas 3, 6, 8 e 9
 
 ## Roteiro das 16 Etapas
 
@@ -26,8 +28,8 @@
 6. **[Concluída]** Motor de disponibilidade
 7. **[Concluída]** Calendário público
 8. **[Concluída]** Formulário de reserva
-9. **[Pendente]** Gerenciamento de reservas
-10. **[Pendente]** Aprovação manual e automática
+9. **[Concluída]** Gerenciamento de reservas
+10. **[Concluída]** Aprovação manual e automática
 11. **[Pendente]** Bloqueios e exceções
 12. **[Pendente]** Dashboard e relatórios
 13. **[Pendente]** WhatsApp
@@ -58,4 +60,4 @@
 
 ## Próximos Passos
 
-1. Iniciar a **Etapa 9: Gerenciamento de Reservas** (listagem, busca, filtros, ordenação, paginação, criação manual, edição com revalidação, aprovação/cancelamento, registro de comparecimento e histórico).
+1. Iniciar a **Etapa 11: Bloqueios e Exceções** (bloqueio de dia inteiro, horário, intervalo de datas ou localização com alerta de reservas impactadas sem cancelamento automático + regras personalizadas por data).

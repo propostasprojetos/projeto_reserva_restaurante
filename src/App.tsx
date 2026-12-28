@@ -12,6 +12,7 @@ import { AdminSettingsPage } from '@/pages/admin/admin-settings-page';
 import { AdminLocationsPage } from '@/pages/admin/admin-locations-page';
 import { AdminSchedulePage } from '@/pages/admin/admin-schedule-page';
 import { AdminRulesPage } from '@/pages/admin/admin-rules-page';
+import { AdminReservationsPage } from '@/pages/admin/admin-reservations-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
@@ -49,16 +50,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="reservas"
-            element={
-              <AdminModulePlaceholderPage
-                title="Reservas"
-                description="Listagem, busca, filtros, criação manual, edição, confirmação e histórico."
-                stage="Etapa 9"
-              />
-            }
-          />
+          <Route path="reservas" element={<AdminReservationsPage />} />
           <Route
             path="calendario"
             element={

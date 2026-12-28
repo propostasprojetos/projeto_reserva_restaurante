@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.9.0] - 2026-12-28
+
+### Adicionado
+- Página `/admin/reservas` completa com pesquisa (protocolo, nome, telefone, e-mail), filtros por status/localização/período, ordenação e paginação.
+- Modal de criação manual e edição com revalidação transacional (`admin_create_reservation` e `admin_update_reservation`) e seleção de mesa individual opcional.
+- Modal de detalhes com aprovação/revalidação (`admin_approve_reservation`), registro de comparecimento/no-show, cancelamento com motivo, linha do tempo (`reservation_history`) e botão rápido do WhatsApp com template do restaurante.
+- Consolidação da Etapa 10 (modos automático/manual, expiração automática e revalidação sob lock).
+
 ## [0.8.0] - 2026-12-28
 
 ### Adicionado
