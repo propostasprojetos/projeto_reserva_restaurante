@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.12.0] - 2026-12-28
+
+### Adicionado
+- Página `/admin` (`AdminDashboardPage`) com KPIs reais (hoje, semana, mês, pessoas esperadas, pendentes, confirmadas, cancelamentos, taxa de ocupação), filtro por localização, gráficos Recharts (pessoas/dia e por localização) e exportação CSV segura com BOM UTF-8.
+- Página `/admin/calendario` (`AdminCalendarPage`) com visões **Diária**, **Semanal** e **Mensal**, barra de ocupação, filtro por localização e criação de reserva diretamente na data selecionada.
+- Consolidação da **Etapa 13 (WhatsApp)** com link internacional e template configurável no portal público, tela de sucesso, listagem e detalhes das reservas.
+
 ## [0.11.0] - 2026-12-28
 
 ### Adicionado

@@ -14,6 +14,8 @@ import { AdminSchedulePage } from '@/pages/admin/admin-schedule-page';
 import { AdminRulesPage } from '@/pages/admin/admin-rules-page';
 import { AdminReservationsPage } from '@/pages/admin/admin-reservations-page';
 import { AdminBlocksPage } from '@/pages/admin/admin-blocks-page';
+import { AdminDashboardPage } from '@/pages/admin/admin-dashboard-page';
+import { AdminCalendarPage } from '@/pages/admin/admin-calendar-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
@@ -41,27 +43,9 @@ export function App() {
             </ProtectedRoute>
           }
         >
-          <Route
-            index
-            element={
-              <AdminModulePlaceholderPage
-                title="Dashboard"
-                description="Indicadores diários, semanais, mensais, taxa de ocupação e gráficos."
-                stage="Etapa 12"
-              />
-            }
-          />
+          <Route index element={<AdminDashboardPage />} />
           <Route path="reservas" element={<AdminReservationsPage />} />
-          <Route
-            path="calendario"
-            element={
-              <AdminModulePlaceholderPage
-                title="Calendário Administrativo"
-                description="Visualizações diária, semanal e mensal com ocupação por localização."
-                stage="Etapa 12"
-              />
-            }
-          />
+          <Route path="calendario" element={<AdminCalendarPage />} />
           <Route path="localizacoes" element={<AdminLocationsPage />} />
           <Route path="horarios" element={<AdminSchedulePage />} />
           <Route path="regras" element={<AdminRulesPage />} />

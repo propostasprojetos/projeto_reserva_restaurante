@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 11: Bloqueios e Exceções** — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e enviada ao GitHub! Pronto para a **Etapa 12: Dashboard, Relatórios e Calendário Administrativo**.
+**Etapa 12: Dashboard, Relatórios e Calendário Administrativo** (e **Etapa 13: WhatsApp** via link internacional já integrada em todas as telas) — concluídas, validadas (`13/13` testes, `typecheck` e `build` OK) e enviadas ao GitHub! Pronto para avançar à **Etapa 14: Segurança e LGPD**.
 
 ## Etapas Concluídas / Em Andamento
 
@@ -17,7 +17,9 @@
 - [x] **Etapa 8:** Formulário público ponta a ponta, protocolo e WhatsApp
 - [x] **Etapa 9:** `/admin/reservas` completo
 - [x] **Etapa 10:** Aprovação manual e automática com expiração e revalidação
-- [x] **Etapa 11:** `/admin/bloqueios` (dia inteiro, horário, intervalo, localização com alerta de reservas impactadas sem cancelar automaticamente + exceções por data)
+- [x] **Etapa 11:** `/admin/bloqueios` (bloqueios com alerta de impacto + exceções por data)
+- [x] **Etapa 12:** `/admin` (KPIs reais, gráficos Recharts, exportação CSV segura) + `/admin/calendario` (visões diária, semanal e mensal com criação direta na data)
+- [x] **Etapa 13:** Integração WhatsApp por link (`wa.me`) com número internacional, template configurável e aviso explícito de que não há envio automático
 
 ## Roteiro das 16 Etapas
 
@@ -32,8 +34,8 @@
 9. **[Concluída]** Gerenciamento de reservas
 10. **[Concluída]** Aprovação manual e automática
 11. **[Concluída]** Bloqueios e exceções
-12. **[Pendente]** Dashboard e relatórios
-13. **[Pendente]** WhatsApp
+12. **[Concluída]** Dashboard e relatórios (+ Calendário Admin)
+13. **[Concluída]** WhatsApp
 14. **[Pendente]** Segurança e LGPD
 15. **[Pendente]** Testes completos
 16. **[Pendente]** Publicação na Vercel
@@ -61,4 +63,4 @@
 
 ## Próximos Passos
 
-1. Iniciar a **Etapa 12: Dashboard, Relatórios e Calendário Administrativo** (KPIs reais, gráficos Recharts, exportação CSV segura e calendário admin com visões diária, semanal e mensal).
+1. Iniciar a **Etapa 14: Segurança e LGPD** (página `/admin/auditoria` com logs administrativos, registro/atendimento de solicitações dos titulares e revisão completa de segurança/RLS).
