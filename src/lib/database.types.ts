@@ -206,6 +206,29 @@ export type PrivacyRequestRow = {
   resolved_at: string | null;
 }
 
+export type PublicRestaurantInfo = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  logo_url: string | null;
+  address: string | null;
+  phone: string | null;
+  whatsapp_number: string | null;
+  primary_color: string;
+  accent_color: string;
+  background_color: string;
+  surface_color: string;
+  text_muted_color: string;
+  timezone: string;
+  approval_mode: ApprovalMode;
+  capacity_mode: CapacityMode;
+  default_duration_min: number;
+  min_advance_min: number;
+  max_advance_days: number;
+  privacy_policy_text: string | null;
+};
+
 type TableDef<Row, Insert = Partial<Row>, Update = Partial<Row>> = {
   Row: Row;
   Insert: Insert;
@@ -230,7 +253,12 @@ export interface Database {
       privacy_requests: TableDef<PrivacyRequestRow>;
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      get_public_restaurant_info: {
+        Args: { p_slug?: string };
+        Returns: PublicRestaurantInfo[];
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };

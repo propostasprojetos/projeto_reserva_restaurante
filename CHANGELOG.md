@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.3.0] - 2026-12-28
+
+### Adicionado
+- Migration `20261228000003_storage_and_settings.sql` com bucket `restaurant-assets` (políticas RLS por pasta do restaurante), atualização inicial para `Dona Ivone Butiquim` e RPC pública segura `get_public_restaurant_info`.
+- Tema dinâmico (`src/lib/theme.ts`) com ajuste automático de contraste e aplicação em tempo real.
+- Hook `usePublicRestaurant` conectando o portal público (`/`) e `/privacidade` aos dados reais do restaurante.
+- Página completa `/admin/configuracoes` com abas: Identidade (upload/remoção de logotipo, telefone, WhatsApp e preview do template), Cores (color pickers + restauração do padrão), Operação (fuso horário, modo de aprovação, expiração, Modo A/B, duração, intervalo, antecedência e limiar de vagas) e LGPD (retenção e texto complementar).
+- Registro automático de alterações em `public.audit_logs`.
+
 ## [0.2.0] - 2026-12-28
 
 ### Adicionado

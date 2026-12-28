@@ -10,6 +10,7 @@ import {
 import type { Session, User } from '@supabase/supabase-js';
 import type { AdminUserRow, RestaurantRow } from '@/lib/database.types';
 import { supabase } from '@/lib/supabase';
+import { applyRestaurantTheme } from '@/lib/theme';
 
 interface AuthContextValue {
   session: Session | null;
@@ -90,6 +91,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .maybeSingle();
 
     setRestaurant(restData ?? null);
+    if (restData) {
+      applyRestaurantTheme(restData);
+      document.title = `${restData.name} | Painel Admin`;
+    }
   }, []);
 
   useEffect(() => {

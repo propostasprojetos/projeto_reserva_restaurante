@@ -2,8 +2,12 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { usePublicRestaurant } from '@/features/settings/use-public-restaurant';
 
 export function PrivacyPolicyPage() {
+  const { data: restaurant } = usePublicRestaurant();
+  const displayName = restaurant?.name ?? 'Dona Ivone Butiquim';
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <Button asChild variant="ghost" size="sm" className="mb-6">
@@ -68,10 +72,19 @@ export function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <p className="rounded-xl border border-border bg-background p-4 text-xs text-muted-foreground">
-            Nota: na Etapa 3 e na Etapa 14, o proprietário poderá complementar este texto com razão
-            social, CNPJ, endereço e canal oficial de contato do encarregado de dados.
-          </p>
+          {restaurant?.privacy_policy_text?.trim() ? (
+            <section className="space-y-2">
+              <h2 className="text-base font-semibold text-primary">
+                5. Informações do controlador ({displayName})
+              </h2>
+              <p className="whitespace-pre-wrap">{restaurant.privacy_policy_text}</p>
+            </section>
+          ) : (
+            <p className="rounded-xl border border-border bg-background p-4 text-xs text-muted-foreground">
+              {displayName} poderá complementar esta política com razão social, CNPJ, endereço e
+              canal oficial de contato do encarregado de dados nas configurações do painel.
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>

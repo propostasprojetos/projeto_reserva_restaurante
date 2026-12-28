@@ -8,6 +8,7 @@ import { BookingHomePage } from '@/pages/public/booking-home-page';
 import { PrivacyPolicyPage } from '@/pages/public/privacy-policy-page';
 import { AdminLoginPage } from '@/pages/admin/admin-login-page';
 import { AdminResetPasswordPage } from '@/pages/admin/admin-reset-password-page';
+import { AdminSettingsPage } from '@/pages/admin/admin-settings-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
@@ -115,16 +116,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="configuracoes"
-            element={
-              <AdminModulePlaceholderPage
-                title="Configurações do Restaurante"
-                description="Identidade visual, cores, logotipo, endereço, fuso horário, WhatsApp e modo de aprovação."
-                stage="Etapa 3"
-              />
-            }
-          />
+          <Route path="configuracoes" element={<AdminSettingsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

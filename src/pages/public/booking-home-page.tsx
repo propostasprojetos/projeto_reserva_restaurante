@@ -1,10 +1,11 @@
-import { CalendarDays, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { CalendarDays, Clock, MapPin, MessageCircle, Phone, ShieldCheck, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { usePublicRestaurant } from '@/features/settings/use-public-restaurant';
 import { AVAILABILITY_STATUS_META } from '@/lib/constants';
-import { env } from '@/lib/env';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 const LEGEND_ITEMS = [
   AVAILABILITY_STATUS_META.available,
@@ -14,6 +15,15 @@ const LEGEND_ITEMS = [
 ];
 
 export function BookingHomePage() {
+  const { data: restaurant } = usePublicRestaurant();
+  const displayName = restaurant?.name ?? 'Dona Ivone Butiquim';
+  const whatsappUrl = restaurant?.whatsapp_number
+    ? buildWhatsAppLink(
+        restaurant.whatsapp_number,
+        `Olá! Gostaria de informações sobre reservas no ${displayName}.`
+      )
+    : null;
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
       {/* Hero */}
@@ -24,20 +34,43 @@ export function BookingHomePage() {
         />
         <div className="relative max-w-2xl">
           <Badge className="mb-4 border-accent/30 bg-accent/20 text-accent">
-            Reservas online
+            {displayName}
           </Badge>
           <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-5xl">
             Sua mesa reservada com conforto e praticidade.
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/80 sm:text-base">
-            Consulte a disponibilidade real do restaurante, escolha a data, o horário, a
-            quantidade de pessoas e o ambiente ideal para sua experiência.
+          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
+            {restaurant?.description?.trim()
+              ? restaurant.description
+              : 'Consulte a disponibilidade real do restaurante, escolha a data, o horário, a quantidade de pessoas e o ambiente ideal para sua experiência.'}
           </p>
 
+          {(restaurant?.address || restaurant?.phone) && (
+            <div className="mt-5 flex flex-wrap gap-4 text-xs text-primary-foreground/80">
+              {restaurant.address && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  {restaurant.address}
+                </span>
+              )}
+              {restaurant.phone && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  {restaurant.phone}
+                </span>
+              )}
+            </div>
+          )}
+
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild variant="accent" size="lg">
-              <Link to="/privacidade">Política de Privacidade</Link>
-            </Button>
+            {whatsappUrl && (
+              <Button asChild variant="accent" size="lg">
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Falar no WhatsApp
+                </a>
+              </Button>
+            )}
             <Button
               asChild
               variant="outline"
@@ -50,7 +83,7 @@ export function BookingHomePage() {
         </div>
       </section>
 
-      {/* Status da estrutura inicial */}
+      {/* Informações & legenda */}
       <section className="mt-8 grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
@@ -59,22 +92,30 @@ export function BookingHomePage() {
               Calendário e Formulário de Reserva
             </CardTitle>
             <CardDescription>
-              {env.isSupabaseConfigured
-                ? 'Conectado ao ambiente Supabase. Os módulos públicos de disponibilidade e reserva serão ativados nas Etapas 6 a 8.'
-                : 'Base da aplicação criada (Etapa 1). Nenhuma disponibilidade simulada está sendo exibida — o calendário real será conectado na Etapa 2 (Supabase) e ativado nas Etapas 6 a 8.'}
+              A consulta real de disponibilidade e o formulário de solicitação serão ativados nas
+              Etapas 6 a 8 — nenhuma vaga simulada é exibida.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="grid gap-3 sm:grid-cols-3">
               {[
-                { icon: Clock, title: 'Horários reais', desc: 'Múltiplos turnos por dia e antecedência configurável.' },
-                { icon: Users, title: 'Capacidade flexível', desc: 'Controle por reserva, por dia, horário e simultaneidade.' },
-                { icon: MapPin, title: 'Ambientes dinâmicos', desc: 'Localizações e mesas gerenciadas pelo restaurante.' },
+                {
+                  icon: Clock,
+                  title: 'Horários reais',
+                  desc: 'Múltiplos turnos por dia e antecedência configurável.',
+                },
+                {
+                  icon: Users,
+                  title: 'Capacidade flexível',
+                  desc: 'Controle por reserva, por dia, horário e simultaneidade.',
+                },
+                {
+                  icon: MapPin,
+                  title: 'Ambientes dinâmicos',
+                  desc: 'Localizações e mesas gerenciadas pelo restaurante.',
+                },
               ].map(({ icon: Icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="rounded-2xl border border-border bg-background p-4"
-                >
+                <div key={title} className="rounded-2xl border border-border bg-background p-4">
                   <Icon className="h-4 w-4 text-accent mb-2" aria-hidden="true" />
                   <p className="text-sm font-semibold text-foreground">{title}</p>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{desc}</p>
@@ -118,8 +159,8 @@ export function BookingHomePage() {
               identificar, confirmar e atender sua reserva.
             </p>
             <p>
-              O botão de WhatsApp (Etapa 13) abrirá uma conversa com a mensagem preenchida; o
-              envio é sempre feito pelo próprio cliente.
+              O botão de WhatsApp apenas abre uma conversa com a mensagem preenchida; o envio é
+              sempre realizado pelo próprio cliente.
             </p>
           </CardContent>
         </Card>
