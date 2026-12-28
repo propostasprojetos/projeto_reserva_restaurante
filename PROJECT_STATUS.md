@@ -3,20 +3,21 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 3: Configurações do Restaurante (Dona Ivone Butiquim)** — concluída no código e validada com `typecheck`/`build`. Pendente apenas rodar a migration `20261228000003_storage_and_settings.sql` no banco remoto para habilitar o bucket de logotipo e a RPC pública.
+**Etapa 4: Localizações e Mesas** — concluída e validada com `typecheck`/`build`. Pronto para avançar à **Etapa 5: Horários de Funcionamento**.
 
 ## Etapas Concluídas / Em Andamento
 
 - [x] **Etapa 1:** Análise do legado, limpeza, estrutura React+Vite+TS+Tailwind, UI base, layouts e 6 docs
 - [x] **Etapa 2:** Migrations `000001` e `000002`, Supabase `db_reserva_mesas` configurado, Vercel (`donaivonereserva`) conectada e **login admin testado e funcionando**
-- [x] **Etapa 3:** Página `/admin/configuracoes` com abas (Identidade/Logo/WhatsApp, Cores dinâmicas, Operação, LGPD), registro em `audit_logs`, migration `000003` (Storage + RPC pública `get_public_restaurant_info`) e portal público conectado ao nome **Dona Ivone Butiquim**
+- [x] **Etapa 3:** Página `/admin/configuracoes` (Identidade/Logo/WhatsApp, Cores dinâmicas, Operação, LGPD), `audit_logs`, migration `000003` (Storage + RPC pública `get_public_restaurant_info`) e portal público conectado a **Dona Ivone Butiquim**
+- [x] **Etapa 4:** Página `/admin/localizacoes` com abas de **Localizações** e **Mesas Individuais (Modo B)**, KPIs, filtros, validação de reservas futuras ao desativar/arquivar e auditoria real
 
 ## Roteiro das 16 Etapas
 
 1. **[Concluída]** Análise e estrutura inicial
 2. **[Concluída]** Supabase e autenticação
-3. **[Concluída — aplicar migration 000003]** Configurações do restaurante
-4. **[Pendente]** Localizações e mesas
+3. **[Concluída — aplicar migration 000003 se ainda não rodou]** Configurações do restaurante
+4. **[Concluída]** Localizações e mesas
 5. **[Pendente]** Horários de funcionamento
 6. **[Pendente]** Motor de disponibilidade
 7. **[Pendente]** Calendário público
@@ -54,5 +55,5 @@
 
 ## Próximos Passos
 
-1. Aplicar a migration `000003` no Supabase e testar o salvamento/logotipo em `/admin/configuracoes`.
-2. Iniciar a **Etapa 4: Localizações e Mesas** (cadastro completo de ambientes, capacidade por localização e suporte opcional a mesas individuais).
+1. Iniciar a **Etapa 5: Horários de Funcionamento** (dias ativos, múltiplos turnos por dia, passo de horários e prévia da grade).
+2. Em seguida, **Etapa 6: Motor de Disponibilidade** (regras flexíveis, exceções, advisory lock e testes de concorrência).

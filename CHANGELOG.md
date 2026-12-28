@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.4.0] - 2026-12-28
+
+### Adicionado
+- Página `/admin/localizacoes` completa com duas abas:
+  - **Localizações:** CRUD, ordem de exibição, capacidade máxima, ativar/desativar/reativar/arquivar, filtros por status e alerta caso existam reservas futuras antes de desativar/arquivar (sem cancelar automaticamente).
+  - **Mesas Individuais (Modo B):** CRUD opcional por localização, mínimo/máximo de lugares, prevenção de código duplicado (`23505`), filtros por localização/status e alerta de reservas futuras.
+- KPIs de localizações ativas, capacidade total, mesas ativas e lugares somados.
+- Registro de todas as operações em `public.audit_logs`.
+
 ## [0.3.0] - 2026-12-28
 
 ### Adicionado

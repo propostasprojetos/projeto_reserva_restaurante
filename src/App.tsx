@@ -9,6 +9,7 @@ import { PrivacyPolicyPage } from '@/pages/public/privacy-policy-page';
 import { AdminLoginPage } from '@/pages/admin/admin-login-page';
 import { AdminResetPasswordPage } from '@/pages/admin/admin-reset-password-page';
 import { AdminSettingsPage } from '@/pages/admin/admin-settings-page';
+import { AdminLocationsPage } from '@/pages/admin/admin-locations-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
@@ -66,16 +67,7 @@ export function App() {
               />
             }
           />
-          <Route
-            path="localizacoes"
-            element={
-              <AdminModulePlaceholderPage
-                title="Localizações e Mesas"
-                description="Cadastro de ambientes, capacidade por localização e mesas individuais opcionais."
-                stage="Etapa 4"
-              />
-            }
-          />
+          <Route path="localizacoes" element={<AdminLocationsPage />} />
           <Route
             path="horarios"
             element={
