@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 7: Calendário Público** — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e conectada às RPCs reais do Supabase. Pronto para a **Etapa 8: Formulário de Reserva**.
+**Etapa 8: Formulário de Reserva** — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e enviada ao GitHub! O **fluxo público ponta a ponta** (consulta real → seleção → reserva → protocolo → WhatsApp) já está 100% funcional. Pronto para iniciar a **Etapa 9: Gerenciamento de Reservas (Painel Admin)**.
 
 ## Etapas Concluídas / Em Andamento
 
@@ -13,7 +13,8 @@
 - [x] **Etapa 4:** Página `/admin/localizacoes` (Localizações e Mesas Individuais Modo B)
 - [x] **Etapa 5:** Página `/admin/horarios` (múltiplos turnos por dia, validação contra sobreposição e prévia de horários)
 - [x] **Etapa 6:** Migration `000004` aplicada com sucesso (com fix `gen_random_uuid`), página `/admin/regras` e testes dos cenários A, B e C
-- [x] **Etapa 7:** Calendário público real (`AvailabilityCalendar`) com navegação mês/ano, destaque do dia atual no fuso do restaurante, indicadores verde/amarelo/vermelho/cinza acessíveis, filtros dinâmicos de pessoas/localização e listagem real de horários livres
+- [x] **Etapa 7:** Calendário público real (`AvailabilityCalendar`) com navegação mês/ano, indicadores acessíveis e filtros dinâmicos
+- [x] **Etapa 8:** Formulário público de reserva (`ReservationFormCard`) com validação Zod, máscara BR, honeypot anti-spam, consentimento LGPD, `idempotency_key`, persistência via `create_public_reservation` e tela de confirmação (`BookingSuccessCard`) com protocolo e link WhatsApp
 
 ## Roteiro das 16 Etapas
 
@@ -24,7 +25,7 @@
 5. **[Concluída]** Horários de funcionamento
 6. **[Concluída]** Motor de disponibilidade
 7. **[Concluída]** Calendário público
-8. **[Pendente]** Formulário de reserva
+8. **[Concluída]** Formulário de reserva
 9. **[Pendente]** Gerenciamento de reservas
 10. **[Pendente]** Aprovação manual e automática
 11. **[Pendente]** Bloqueios e exceções
@@ -57,4 +58,4 @@
 
 ## Próximos Passos
 
-1. Iniciar a **Etapa 8: Formulário de Reserva** (dados do cliente, consentimento LGPD, honeypot anti-spam, `idempotency_key`, criação via `create_public_reservation`, tela de confirmação com protocolo e botão WhatsApp).
+1. Iniciar a **Etapa 9: Gerenciamento de Reservas** (listagem, busca, filtros, ordenação, paginação, criação manual, edição com revalidação, aprovação/cancelamento, registro de comparecimento e histórico).

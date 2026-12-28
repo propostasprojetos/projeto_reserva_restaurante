@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.8.0] - 2026-12-28
+
+### Adicionado
+- `ReservationFormCard` (`src/features/booking/reservation-form-card.tsx`) com validação Zod, máscara de telefone brasileiro, consentimento LGPD obrigatório, campo honeypot anti-spam, `idempotency_key` contra duplicidade e tratamento de conflito concorrente.
+- `BookingSuccessCard` (`src/features/booking/booking-success-card.tsx`) com protocolo copiável, resumo completo, status, aviso de expiração (quando pendente) e link de WhatsApp pré-preenchido.
+- Fluxo público completo ponta a ponta em `/`.
+
 ## [0.7.0] - 2026-12-28
 
 ### Adicionado
