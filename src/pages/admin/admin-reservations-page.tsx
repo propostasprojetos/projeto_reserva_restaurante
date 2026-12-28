@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/table';
 import { useAuth } from '@/features/auth/auth-context';
 import { useLocations, useTables } from '@/features/locations/use-locations';
+import { useReservationReasons } from '@/features/reasons/use-reasons';
 import { ReservationDetailDialog } from '@/features/reservations/reservation-detail-dialog';
 import { ReservationFormDialog } from '@/features/reservations/reservation-form-dialog';
 import { formatTimeInTimezone } from '@/features/reservations/reservation-helpers';
@@ -64,6 +65,7 @@ export function AdminReservationsPage() {
 
   const locationsQuery = useLocations(restaurant?.id);
   const tablesQuery = useTables(restaurant?.id);
+  const reasonsQuery = useReservationReasons(restaurant?.id);
   const reservationsQuery = useReservations({
     restaurantId: restaurant?.id,
     status,
@@ -78,6 +80,7 @@ export function AdminReservationsPage() {
 
   const locations = locationsQuery.data ?? [];
   const tables = tablesQuery.data ?? [];
+  const reasons = reasonsQuery.data ?? [];
   const locationMap = useMemo(
     () => new Map(locations.map((l) => [l.id, l.name])),
     [locations]
@@ -85,6 +88,10 @@ export function AdminReservationsPage() {
   const tableMap = useMemo(
     () => new Map(tables.map((t) => [t.id, t.code])),
     [tables]
+  );
+  const reasonMap = useMemo(
+    () => new Map(reasons.map((r) => [r.id, r.name])),
+    [reasons]
   );
 
   if (!restaurant || !adminProfile) {
@@ -551,6 +558,7 @@ export function AdminReservationsPage() {
         defaultDurationMin={restaurant.default_duration_min}
         locations={locations}
         tables={tables}
+        reasons={reasons}
         editingReservation={editingReservation}
         onSaved={invalidateAll}
       />
@@ -560,6 +568,9 @@ export function AdminReservationsPage() {
         locationName={
           detailReservation ? (locationMap.get(detailReservation.location_id) ?? '—') : ''
         }
+        reasonName={
+          detailReservation?.reason_id ? reasonMap.get(detailReservation.reason_id) : null
+        }
         tableCode={
           detailReservation?.table_id ? tableMap.get(detailReservation.table_id) : undefined
         }
@@ -568,6 +579,13 @@ export function AdminReservationsPage() {
         onClose={() => setDetailReservation(null)}
         onApprove={handleApprove}
         onChangeStatus={handleChangeStatus}
+        onUpdated={async (patch) => {
+          await Promise.all([
+            invalidateAll(),
+            queryClient.invalidateQueries({ queryKey: ['duration-analytics', restaurant.id] }),
+          ]);
+          setDetailReservation((prev) => (prev ? { ...prev, ...patch } : prev));
+        }}
         onEdit={(res) => {
           setEditingReservation(res);
           setFormOpen(true);

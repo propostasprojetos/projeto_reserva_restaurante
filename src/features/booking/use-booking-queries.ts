@@ -56,10 +56,11 @@ export function useAvailableSlots(params: {
   date: string | null; // YYYY-MM-DD
   partySize: number;
   locationId: string | null;
+  reasonId?: string | null;
 }) {
-  const { restaurantId, date, partySize, locationId } = params;
+  const { restaurantId, date, partySize, locationId, reasonId = null } = params;
   return useQuery<AvailableSlot[]>({
-    queryKey: ['available-slots', restaurantId, date, partySize, locationId],
+    queryKey: ['available-slots', restaurantId, date, partySize, locationId, reasonId],
     enabled: Boolean(restaurantId && date && supabase && partySize >= 1),
     staleTime: 10_000,
     queryFn: async () => {
@@ -70,6 +71,7 @@ export function useAvailableSlots(params: {
         p_date: date,
         p_party_size: partySize,
         p_location_id: locationId,
+        p_reason_id: reasonId,
       });
       if (error) throw error;
       return data ?? [];

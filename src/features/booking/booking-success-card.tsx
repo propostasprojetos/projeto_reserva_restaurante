@@ -141,6 +141,13 @@ export function BookingSuccessCard({
             </div>
           </div>
 
+          {summary.reasonName && (
+            <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 mt-1 text-xs">
+              <span className="text-muted-foreground">Ocasião / motivo</span>
+              <span className="font-semibold text-foreground">{summary.reasonName}</span>
+            </div>
+          )}
+
           <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 mt-1">
             <span className="text-xs text-muted-foreground">Status atual</span>
             <ReservationStatusBadge status={summary.status} />

@@ -9,6 +9,7 @@ import {
   Phone,
   Plus,
   ShieldCheck,
+  Tag,
   Users,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -31,6 +32,8 @@ import {
   useMonthAvailability,
   usePublicLocations,
 } from '@/features/booking/use-booking-queries';
+import { formatDurationLabel } from '@/features/reasons/duration-utils';
+import { usePublicReservationReasons } from '@/features/reasons/use-reasons';
 import { usePublicRestaurant } from '@/features/settings/use-public-restaurant';
 import { formatDateBR } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
@@ -47,6 +50,7 @@ export function BookingHomePage() {
   const [calMonth, setCalMonth] = useState(() => Number(todayIso.slice(5, 7)));
   const [partySize, setPartySize] = useState(2);
   const [locationFilter, setLocationFilter] = useState<string>('all');
+  const [reasonFilter, setReasonFilter] = useState<string>('none');
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<{
     time: string;
@@ -57,8 +61,10 @@ export function BookingHomePage() {
   const [completed, setCompleted] = useState<CompletedReservationSummary | null>(null);
 
   const selectedLocationId = locationFilter === 'all' ? null : locationFilter;
+  const selectedReasonId = reasonFilter === 'none' ? null : reasonFilter;
 
   const locationsQuery = usePublicLocations(restaurant?.id);
+  const reasonsQuery = usePublicReservationReasons(restaurant?.id);
   const monthQuery = useMonthAvailability({
     restaurantId: restaurant?.id,
     year: calYear,
@@ -71,9 +77,12 @@ export function BookingHomePage() {
     date: selectedDate,
     partySize,
     locationId: selectedLocationId,
+    reasonId: selectedReasonId,
   });
 
   const locations = locationsQuery.data ?? [];
+  const reasons = reasonsQuery.data ?? [];
+  const selectedReason = reasons.find((r) => r.id === selectedReasonId) ?? null;
 
   const groupedSlots = useMemo(() => {
     const map = new Map<
@@ -258,22 +267,51 @@ export function BookingHomePage() {
                       <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                       Localização desejada
                     </Label>
+                  <select
+                    id="booking-location"
+                    value={locationFilter}
+                    onChange={(e) => handleLocationChange(e.target.value)}
+                    disabled={locationsQuery.isLoading || locations.length === 0}
+                    className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                  >
+                    <option value="all">Qualquer ambiente disponível</option>
+                    {locations.map((loc) => (
+                      <option key={loc.id} value={loc.id}>
+                        {loc.name} (até {loc.max_capacity} pess.)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {reasons.length > 0 && (
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <Label htmlFor="booking-reason" className="flex items-center gap-1.5">
+                      <Tag className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                      Ocasião / motivo da reserva (opcional)
+                    </Label>
                     <select
-                      id="booking-location"
-                      value={locationFilter}
-                      onChange={(e) => handleLocationChange(e.target.value)}
-                      disabled={locationsQuery.isLoading || locations.length === 0}
-                      className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                      id="booking-reason"
+                      value={reasonFilter}
+                      onChange={(e) => {
+                        setReasonFilter(e.target.value);
+                        setSelectedSlot(null);
+                        setShowForm(false);
+                      }}
+                      className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <option value="all">Qualquer ambiente disponível</option>
-                      {locations.map((loc) => (
-                        <option key={loc.id} value={loc.id}>
-                          {loc.name} (até {loc.max_capacity} pess.)
+                      <option value="none">Não informar</option>
+                      {reasons.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.name}
+                          {r.suggested_duration_min
+                            ? ` (permanência estimada: ${formatDurationLabel(r.suggested_duration_min)})`
+                            : ''}
                         </option>
                       ))}
                     </select>
                   </div>
-                </div>
+                )}
+              </div>
 
                 {locationsQuery.isSuccess && locations.length === 0 ? (
                   <EmptyState
@@ -456,6 +494,8 @@ export function BookingHomePage() {
               partySize={partySize}
               locationId={selectedSlot.locationId}
               locationName={selectedSlot.locationName}
+              reasonId={selectedReasonId}
+              reasonName={selectedReason?.name ?? null}
               approvalMode={restaurant.approval_mode}
               onSuccess={(summary) => {
                 setCompleted(summary);

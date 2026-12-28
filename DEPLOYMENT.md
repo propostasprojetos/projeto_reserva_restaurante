@@ -11,6 +11,7 @@ Certifique-se de que todas as 5 migrations foram executadas em ordem no **SQL Ed
 3. `supabase/migrations/20261228000003_storage_and_settings.sql`
 4. `supabase/migrations/20261228000004_availability_engine.sql`
 5. `supabase/migrations/20261228000005_lgpd_and_security.sql`
+6. `supabase/migrations/20261228000006_reasons_and_duration_analytics.sql`
 
 > **Dica de segurança:** após rodar as migrations, abra **Advisors → Security Advisor** no painel do Supabase e confirme que não há alertas de RLS desabilitada ou views expostas.
 

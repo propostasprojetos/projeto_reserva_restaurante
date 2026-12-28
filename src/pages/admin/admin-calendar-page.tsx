@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useAuth } from '@/features/auth/auth-context';
 import { getTodayIsoInTimezone } from '@/features/booking/availability-calendar';
 import { useLocations, useTables } from '@/features/locations/use-locations';
+import { useReservationReasons } from '@/features/reasons/use-reasons';
 import { ReservationFormDialog } from '@/features/reservations/reservation-form-dialog';
 import { formatTimeInTimezone } from '@/features/reservations/reservation-helpers';
 import type { ReservationRow } from '@/lib/database.types';
@@ -64,8 +65,10 @@ export function AdminCalendarPage() {
 
   const locationsQuery = useLocations(restaurant?.id);
   const tablesQuery = useTables(restaurant?.id);
+  const reasonsQuery = useReservationReasons(restaurant?.id);
   const locations = locationsQuery.data ?? [];
   const tables = tablesQuery.data ?? [];
+  const reasons = reasonsQuery.data ?? [];
   const locationMap = useMemo(
     () => new Map(locations.map((l) => [l.id, l.name])),
     [locations]
@@ -495,6 +498,7 @@ export function AdminCalendarPage() {
         defaultDurationMin={restaurant.default_duration_min}
         locations={locations}
         tables={tables}
+        reasons={reasons}
         editingReservation={null}
         defaultDate={selectedDate}
         onSaved={invalidateAll}

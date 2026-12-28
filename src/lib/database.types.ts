@@ -143,12 +143,56 @@ export type BlockRow = {
   updated_at: string;
 }
 
+export type ReservationReasonRow = {
+  id: string;
+  restaurant_id: string;
+  name: string;
+  description: string | null;
+  suggested_duration_min: number | null;
+  status: EntityStatus;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PublicReservationReason = {
+  id: string;
+  name: string;
+  description: string | null;
+  suggested_duration_min: number | null;
+  sort_order: number;
+};
+
+export type DurationAnalyticsBucket = {
+  sample_count: number;
+  avg_min: number;
+  median_min: number;
+  suggested_min: number | null;
+};
+
+export type DurationAnalytics = {
+  ok: boolean;
+  message?: string;
+  overall: DurationAnalyticsBucket & { min_min: number; max_min: number };
+  by_reason: Array<
+    DurationAnalyticsBucket & {
+      reason_id: string | null;
+      reason_name: string;
+      configured_duration_min: number | null;
+      min_min: number;
+      max_min: number;
+    }
+  >;
+  by_party_size: Array<DurationAnalyticsBucket & { bucket_label: string; sort_idx: number }>;
+};
+
 export type ReservationRow = {
   id: string;
   restaurant_id: string;
   protocol: string;
   location_id: string;
   table_id: string | null;
+  reason_id: string | null;
   customer_name: string;
   customer_phone: string;
   customer_email: string | null;
@@ -158,6 +202,9 @@ export type ReservationRow = {
   start_at: string;
   end_at: string;
   duration_min: number;
+  checked_in_at: string | null;
+  checked_out_at: string | null;
+  actual_duration_min: number | null;
   status: ReservationStatus;
   expires_at: string | null;
   source: 'public' | 'admin';
@@ -266,6 +313,8 @@ export type ReservationRpcResponse = {
   time?: string;
   party_size?: number;
   location_name?: string;
+  reason_name?: string | null;
+  duration_min?: number;
   status?: ReservationStatus;
   expires_at?: string | null;
 };
@@ -288,6 +337,7 @@ export interface Database {
       capacity_rules: TableDef<CapacityRuleRow>;
       rule_exceptions: TableDef<RuleExceptionRow>;
       blocks: TableDef<BlockRow>;
+      reservation_reasons: TableDef<ReservationReasonRow>;
       reservations: TableDef<ReservationRow>;
       reservation_history: TableDef<ReservationHistoryRow>;
       audit_logs: TableDef<AuditLogRow>;
@@ -303,12 +353,17 @@ export interface Database {
         Args: { p_restaurant_id: string };
         Returns: PublicLocation[];
       };
+      get_public_reservation_reasons: {
+        Args: { p_restaurant_id: string };
+        Returns: PublicReservationReason[];
+      };
       get_available_slots: {
         Args: {
           p_restaurant_id: string;
           p_date: string;
           p_party_size: number;
           p_location_id?: string | null;
+          p_reason_id?: string | null;
         };
         Returns: AvailableSlot[];
       };
@@ -335,6 +390,7 @@ export interface Database {
           p_notes?: string | null;
           p_idempotency_key?: string | null;
           p_lgpd_consent?: boolean;
+          p_reason_id?: string | null;
         };
         Returns: ReservationRpcResponse;
       };
@@ -352,6 +408,7 @@ export interface Database {
           p_duration_min?: number | null;
           p_table_id?: string | null;
           p_status?: string;
+          p_reason_id?: string | null;
         };
         Returns: ReservationRpcResponse;
       };
@@ -372,8 +429,35 @@ export interface Database {
           p_notes?: string | null;
           p_duration_min?: number | null;
           p_table_id?: string | null;
+          p_reason_id?: string | null;
         };
         Returns: ReservationRpcResponse;
+      };
+      admin_record_checkin: {
+        Args: {
+          p_reservation_id: string;
+          p_checked_in_at?: string;
+        };
+        Returns: { ok: boolean; message?: string; checked_in_at?: string };
+      };
+      admin_record_checkout: {
+        Args: {
+          p_reservation_id: string;
+          p_checked_out_at?: string;
+          p_checked_in_at?: string | null;
+        };
+        Returns: {
+          ok: boolean;
+          message?: string;
+          checked_in_at?: string;
+          checked_out_at?: string;
+          actual_duration_min?: number;
+          status?: ReservationStatus;
+        };
+      };
+      get_duration_analytics: {
+        Args: { p_restaurant_id: string };
+        Returns: DurationAnalytics;
       };
       submit_privacy_request: {
         Args: {

@@ -12,6 +12,7 @@ import {
   Settings,
   ShieldAlert,
   SlidersHorizontal,
+  Timer,
   UtensilsCrossed,
   X,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { to: '/admin/reservas', label: 'Reservas', icon: ClipboardList },
   { to: '/admin/calendario', label: 'Calendário', icon: CalendarDays },
   { to: '/admin/localizacoes', label: 'Localizações e Mesas', icon: MapPin },
+  { to: '/admin/motivos', label: 'Motivos e Permanência', icon: Timer },
   { to: '/admin/horarios', label: 'Horários', icon: Clock },
   { to: '/admin/regras', label: 'Regras de Capacidade', icon: SlidersHorizontal },
   { to: '/admin/bloqueios', label: 'Bloqueios e Exceções', icon: Ban },

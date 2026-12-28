@@ -16,7 +16,13 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { FieldLabel } from '@/components/shared/help-tip';
 import { Button } from '@/components/ui/button';
-import type { LocationRow, ReservationRow, TableRow } from '@/lib/database.types';
+import type {
+  LocationRow,
+  ReservationReasonRow,
+  ReservationRow,
+  TableRow,
+} from '@/lib/database.types';
+import { formatDurationLabel } from '@/features/reasons/duration-utils';
 import { formatBrazilianPhone } from '@/lib/formatters';
 import { requireSupabase } from '@/lib/supabase';
 import { getTodayIsoInTimezone } from '@/features/booking/availability-calendar';
@@ -29,6 +35,7 @@ const adminResSchema = z.object({
   duration_min: z.coerce.number().int().min(15, 'Mínimo 15 min.').max(720),
   location_id: z.string().uuid('Selecione uma localização.'),
   table_id: z.string().optional().or(z.literal('')),
+  reason_id: z.string().optional().or(z.literal('')),
   status: z.enum(['confirmed', 'pending']),
   customer_name: z.string().trim().min(2, 'Informe o nome do cliente.').max(120),
   customer_phone: z
@@ -49,6 +56,7 @@ interface ReservationFormDialogProps {
   defaultDurationMin: number;
   locations: LocationRow[];
   tables: TableRow[];
+  reasons?: ReservationReasonRow[];
   editingReservation: ReservationRow | null;
   defaultDate?: string;
   onSaved: () => Promise<void>;
@@ -62,12 +70,14 @@ export function ReservationFormDialog({
   defaultDurationMin,
   locations,
   tables,
+  reasons = [],
   editingReservation,
   defaultDate,
   onSaved,
 }: ReservationFormDialogProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const activeLocations = locations.filter((l) => l.status === 'active');
+  const activeReasons = reasons.filter((r) => r.status === 'active');
 
   const form = useForm<AdminResFormValues>({
     resolver: zodResolver(adminResSchema),
@@ -78,6 +88,7 @@ export function ReservationFormDialog({
       duration_min: defaultDurationMin,
       location_id: activeLocations[0]?.id ?? '',
       table_id: '',
+      reason_id: '',
       status: 'confirmed',
       customer_name: '',
       customer_phone: '',
@@ -97,6 +108,7 @@ export function ReservationFormDialog({
         duration_min: editingReservation.duration_min,
         location_id: editingReservation.location_id,
         table_id: editingReservation.table_id ?? '',
+        reason_id: editingReservation.reason_id ?? '',
         status: editingReservation.status === 'pending' ? 'pending' : 'confirmed',
         customer_name: editingReservation.customer_name,
         customer_phone: editingReservation.customer_phone,
@@ -111,6 +123,7 @@ export function ReservationFormDialog({
         duration_min: defaultDurationMin,
         location_id: activeLocations[0]?.id ?? '',
         table_id: '',
+        reason_id: '',
         status: 'confirmed',
         customer_name: '',
         customer_phone: '',
@@ -143,6 +156,7 @@ export function ReservationFormDialog({
         p_notes: values.notes || null,
         p_duration_min: values.duration_min,
         p_table_id: values.table_id || null,
+        p_reason_id: values.reason_id || null,
       });
 
       if (error) {
@@ -168,6 +182,7 @@ export function ReservationFormDialog({
         p_duration_min: values.duration_min,
         p_table_id: values.table_id || null,
         p_status: values.status,
+        p_reason_id: values.reason_id || null,
       });
 
       if (error) {
@@ -312,6 +327,39 @@ export function ReservationFormDialog({
                 ))}
               </select>
             </div>
+
+            {activeReasons.length > 0 && (
+              <div className="space-y-1.5 sm:col-span-2">
+                <FieldLabel
+                  htmlFor="adm-res-reason"
+                  tip="Motivo opcional da reserva. Se possuir duração estimada própria, o campo Duração é atualizado automaticamente."
+                >
+                  Motivo / ocasião (opcional)
+                </FieldLabel>
+                <select
+                  id="adm-res-reason"
+                  className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  {...form.register('reason_id', {
+                    onChange: (e) => {
+                      const chosen = activeReasons.find((r) => r.id === e.target.value);
+                      if (chosen?.suggested_duration_min) {
+                        form.setValue('duration_min', chosen.suggested_duration_min);
+                      }
+                    },
+                  })}
+                >
+                  <option value="">Não informado</option>
+                  {activeReasons.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                      {r.suggested_duration_min
+                        ? ` (${formatDurationLabel(r.suggested_duration_min)})`
+                        : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {!editingReservation && (
               <div className="space-y-1.5 sm:col-span-2">

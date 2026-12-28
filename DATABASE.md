@@ -1,6 +1,6 @@
 # Banco de Dados (Supabase / PostgreSQL)
 
-> **Status:** migrations `000001` a `000005` criadas em `supabase/migrations/` para o projeto Supabase independente `db_reserva_mesas`.
+> **Status:** migrations `000001` a `000006` criadas em `supabase/migrations/` para o projeto Supabase independente `db_reserva_mesas`.
 
 ## 1. Entidades Planejadas
 

@@ -46,6 +46,8 @@ export interface CompletedReservationSummary {
   time: string;
   partySize: number;
   locationName: string;
+  reasonName?: string | null;
+  durationMin?: number;
   customerName: string;
   status: NonNullable<ReservationRpcResponse['status']>;
   expiresAt: string | null;
@@ -58,6 +60,8 @@ interface ReservationFormCardProps {
   partySize: number;
   locationId: string;
   locationName: string;
+  reasonId?: string | null;
+  reasonName?: string | null;
   approvalMode: 'auto' | 'manual';
   onSuccess: (summary: CompletedReservationSummary) => void;
   onConflict: () => void;
@@ -71,6 +75,8 @@ export function ReservationFormCard({
   partySize,
   locationId,
   locationName,
+  reasonId = null,
+  reasonName = null,
   approvalMode,
   onSuccess,
   onConflict,
@@ -114,6 +120,7 @@ export function ReservationFormCard({
         p_notes: values.notes || null,
         p_idempotency_key: idempotencyKeyRef.current,
         p_lgpd_consent: values.lgpd_consent,
+        p_reason_id: reasonId,
       });
 
       if (error) {
@@ -169,6 +176,8 @@ export function ReservationFormCard({
         time: data.time ?? time,
         partySize: data.party_size ?? partySize,
         locationName: data.location_name ?? locationName,
+        reasonName: data.reason_name ?? reasonName,
+        durationMin: data.duration_min,
         customerName: values.customer_name.trim(),
         status: data.status ?? 'pending',
         expiresAt: data.expires_at ?? null,

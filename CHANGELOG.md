@@ -2,6 +2,19 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [1.2.0] - 2026-12-28
+
+### Adicionado
+- Migration `20261228000006_reasons_and_duration_analytics.sql`:
+  - Tabela `reservation_reasons` (gerenciada pelo admin, com duração estimada opcional por ocasião).
+  - Colunas em `reservations`: `reason_id`, `checked_in_at`, `checked_out_at` e `actual_duration_min`.
+  - RPCs `get_public_reservation_reasons`, `admin_record_checkin`, `admin_record_checkout`, `get_duration_analytics` (média, mediana, mín/máx geral, por motivo e por faixa de pessoas) e `resolve_effective_duration`.
+  - Atualização retrocompatível de `get_available_slots`, `create_public_reservation`, `admin_create_reservation` e `admin_update_reservation` para aceitar `p_reason_id` opcional.
+- Página `/admin/motivos` (`Motivos e Permanência`) com duas abas: CRUD de motivos e análise inteligente de permanência real com botão de **1 clique** (com confirmação) para aplicar a sugestão como duração padrão ou duração do motivo.
+- Seletor opcional de motivo/ocasião no portal público (recalcula horários em tempo real), na tela de confirmação e nos modais de criação/edição admin.
+- Painel **Tempo real de permanência** no modal de detalhes de `/admin/reservas` (`Registrar chegada agora`, `Registrar saída agora` e ajuste manual de horários).
+- Testes unitários de `duration-utils.ts` (+3 testes).
+
 ## [1.1.0] - 2026-12-28
 
 ### Adicionado

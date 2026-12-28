@@ -33,6 +33,9 @@ const AdminCalendarPage = lazy(() =>
 const AdminLocationsPage = lazy(() =>
   import('@/pages/admin/admin-locations-page').then((m) => ({ default: m.AdminLocationsPage }))
 );
+const AdminReasonsPage = lazy(() =>
+  import('@/pages/admin/admin-reasons-page').then((m) => ({ default: m.AdminReasonsPage }))
+);
 const AdminSchedulePage = lazy(() =>
   import('@/pages/admin/admin-schedule-page').then((m) => ({ default: m.AdminSchedulePage }))
 );
@@ -86,6 +89,7 @@ export function App() {
               <Route path="reservas" element={<AdminReservationsPage />} />
               <Route path="calendario" element={<AdminCalendarPage />} />
               <Route path="localizacoes" element={<AdminLocationsPage />} />
+              <Route path="motivos" element={<AdminReasonsPage />} />
               <Route path="horarios" element={<AdminSchedulePage />} />
               <Route path="regras" element={<AdminRulesPage />} />
               <Route path="bloqueios" element={<AdminBlocksPage />} />

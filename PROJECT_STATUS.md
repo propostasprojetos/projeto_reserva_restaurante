@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**v1.1.0 — Todas as 16 etapas + melhoria de usabilidade concluídas!** Incluídos balões explicativos (`?`) em todos os campos e faixas de explicação em cada aba/página do painel administrativo e do formulário público.
+**v1.2.0 — Motivos de Reserva & Duração Inteligente implementados!** Pendente aplicar a migration `20261228000006_reasons_and_duration_analytics.sql` no SQL Editor do Supabase.
 
 ## Etapas Concluídas / Em Andamento
 
