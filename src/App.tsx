@@ -10,6 +10,7 @@ import { AdminLoginPage } from '@/pages/admin/admin-login-page';
 import { AdminResetPasswordPage } from '@/pages/admin/admin-reset-password-page';
 import { AdminSettingsPage } from '@/pages/admin/admin-settings-page';
 import { AdminLocationsPage } from '@/pages/admin/admin-locations-page';
+import { AdminSchedulePage } from '@/pages/admin/admin-schedule-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
@@ -68,16 +69,7 @@ export function App() {
             }
           />
           <Route path="localizacoes" element={<AdminLocationsPage />} />
-          <Route
-            path="horarios"
-            element={
-              <AdminModulePlaceholderPage
-                title="Horários de Funcionamento"
-                description="Dias de funcionamento, múltiplos turnos, duração padrão e antecedência."
-                stage="Etapa 5"
-              />
-            }
-          />
+          <Route path="horarios" element={<AdminSchedulePage />} />
           <Route
             path="regras"
             element={

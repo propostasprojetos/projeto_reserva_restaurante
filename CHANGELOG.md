@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.5.0] - 2026-12-28
+
+### Adicionado
+- Página `/admin/horarios` com gestão completa de dias e múltiplos turnos por dia (almoço e jantar, por exemplo).
+- Validação de abertura < fechamento e detecção de sobreposição entre turnos do mesmo dia.
+- Prévia ao vivo dos horários de reserva gerados conforme duração padrão e intervalo.
+- Botão para carregar modelo sugerido (sem salvamento automático) e cópia rápida de turnos (terça a sexta).
+- Sincronização dos parâmetros globais (`default_duration_min`, `slot_interval_min`, `min_advance_min`, `max_advance_days`) e auditoria em `public.audit_logs`.
+
 ## [0.4.0] - 2026-12-28
 
 ### Adicionado
