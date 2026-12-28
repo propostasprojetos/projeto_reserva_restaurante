@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 6: Motor de Disponibilidade** — concluída no código, com **13/13 testes unitários passando**, `typecheck` e `build` OK. Pendente apenas aplicar a migration `20261228000004_availability_engine.sql` no SQL Editor do Supabase.
+**Etapa 7: Calendário Público** — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e conectada às RPCs reais do Supabase. Pronto para a **Etapa 8: Formulário de Reserva**.
 
 ## Etapas Concluídas / Em Andamento
 
@@ -12,17 +12,18 @@
 - [x] **Etapa 3:** Página `/admin/configuracoes` + migration `000003` (Storage + RPC pública `get_public_restaurant_info`) + portal público **Dona Ivone Butiquim**
 - [x] **Etapa 4:** Página `/admin/localizacoes` (Localizações e Mesas Individuais Modo B)
 - [x] **Etapa 5:** Página `/admin/horarios` (múltiplos turnos por dia, validação contra sobreposição e prévia de horários)
-- [x] **Etapa 6:** Migration `000004` (motor SQL transacional com `pg_advisory_xact_lock`, sweep-line exato, expiração automática, idempotência e zero exposição de PII), página `/admin/regras` e testes dos cenários A, B e C
+- [x] **Etapa 6:** Migration `000004` aplicada com sucesso (com fix `gen_random_uuid`), página `/admin/regras` e testes dos cenários A, B e C
+- [x] **Etapa 7:** Calendário público real (`AvailabilityCalendar`) com navegação mês/ano, destaque do dia atual no fuso do restaurante, indicadores verde/amarelo/vermelho/cinza acessíveis, filtros dinâmicos de pessoas/localização e listagem real de horários livres
 
 ## Roteiro das 16 Etapas
 
 1. **[Concluída]** Análise e estrutura inicial
 2. **[Concluída]** Supabase e autenticação
-3. **[Concluída — aplicar migration 000003 se ainda não rodou]** Configurações do restaurante
+3. **[Concluída]** Configurações do restaurante
 4. **[Concluída]** Localizações e mesas
 5. **[Concluída]** Horários de funcionamento
-6. **[Concluída — aplicar migration 000004]** Motor de disponibilidade
-7. **[Pendente]** Calendário público
+6. **[Concluída]** Motor de disponibilidade
+7. **[Concluída]** Calendário público
 8. **[Pendente]** Formulário de reserva
 9. **[Pendente]** Gerenciamento de reservas
 10. **[Pendente]** Aprovação manual e automática
@@ -52,12 +53,8 @@
 
 ## Pendências / Bloqueios Atuais
 
-- **Migrations pendentes no SQL Editor do Supabase:**
-  - `supabase/migrations/20261228000003_storage_and_settings.sql` (caso ainda não aplicada)
-  - `supabase/migrations/20261228000004_availability_engine.sql` (motor de disponibilidade e RPCs transacionais)
 - **Observação de dependências:** `npm audit` reportou 4 alertas (1 moderado, 1 alto, 2 críticos) e aviso de `recharts@2.x` depreciado; revisar nas Etapas 14/16.
 
 ## Próximos Passos
 
-1. Aplicar a migration `000004` no SQL Editor do Supabase.
-2. Iniciar a **Etapa 7 (Calendário Público)** e **Etapa 8 (Formulário de Reserva)** conectando diretamente às RPCs `get_public_locations`, `get_month_availability`, `get_available_slots` e `create_public_reservation`.
+1. Iniciar a **Etapa 8: Formulário de Reserva** (dados do cliente, consentimento LGPD, honeypot anti-spam, `idempotency_key`, criação via `create_public_reservation`, tela de confirmação com protocolo e botão WhatsApp).

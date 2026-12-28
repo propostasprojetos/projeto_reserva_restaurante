@@ -1,22 +1,91 @@
-import { CalendarDays, Clock, MapPin, MessageCircle, Phone, ShieldCheck, Users } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  CalendarDays,
+  Clock,
+  MapPin,
+  MessageCircle,
+  Minus,
+  Phone,
+  Plus,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { EmptyState, ErrorState, LoadingState } from '@/components/shared/state-views';
+import {
+  AvailabilityCalendar,
+  getTodayIsoInTimezone,
+} from '@/features/booking/availability-calendar';
+import {
+  useAvailableSlots,
+  useMonthAvailability,
+  usePublicLocations,
+} from '@/features/booking/use-booking-queries';
 import { usePublicRestaurant } from '@/features/settings/use-public-restaurant';
-import { AVAILABILITY_STATUS_META } from '@/lib/constants';
+import { formatDateBR } from '@/lib/formatters';
+import { cn } from '@/lib/utils';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
-const LEGEND_ITEMS = [
-  AVAILABILITY_STATUS_META.available,
-  AVAILABILITY_STATUS_META.low,
-  AVAILABILITY_STATUS_META.full,
-  AVAILABILITY_STATUS_META.closed,
-];
-
 export function BookingHomePage() {
-  const { data: restaurant } = usePublicRestaurant();
+  const restaurantQuery = usePublicRestaurant();
+  const restaurant = restaurantQuery.data;
+  const timezone = restaurant?.timezone ?? 'America/Sao_Paulo';
   const displayName = restaurant?.name ?? 'Dona Ivone Butiquim';
+
+  const todayIso = useMemo(() => getTodayIsoInTimezone(timezone), [timezone]);
+  const [calYear, setCalYear] = useState(() => Number(todayIso.slice(0, 4)));
+  const [calMonth, setCalMonth] = useState(() => Number(todayIso.slice(5, 7)));
+  const [partySize, setPartySize] = useState(2);
+  const [locationFilter, setLocationFilter] = useState<string>('all');
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [selectedSlot, setSelectedSlot] = useState<{
+    time: string;
+    locationId: string;
+    locationName: string;
+  } | null>(null);
+
+  const selectedLocationId = locationFilter === 'all' ? null : locationFilter;
+
+  const locationsQuery = usePublicLocations(restaurant?.id);
+  const monthQuery = useMonthAvailability({
+    restaurantId: restaurant?.id,
+    year: calYear,
+    month: calMonth,
+    partySize,
+    locationId: selectedLocationId,
+  });
+  const slotsQuery = useAvailableSlots({
+    restaurantId: restaurant?.id,
+    date: selectedDate,
+    partySize,
+    locationId: selectedLocationId,
+  });
+
+  const locations = locationsQuery.data ?? [];
+
+  // Agrupa horários disponíveis por slot_time mostrando as localizações livres
+  const groupedSlots = useMemo(() => {
+    const map = new Map<
+      string,
+      Array<{ locationId: string; locationName: string; remainingGuests: number }>
+    >();
+    for (const s of slotsQuery.data ?? []) {
+      if (!s.available) continue;
+      const list = map.get(s.slot_time) ?? [];
+      list.push({
+        locationId: s.location_id,
+        locationName: s.location_name,
+        remainingGuests: s.remaining_guests,
+      });
+      map.set(s.slot_time, list);
+    }
+    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b));
+  }, [slotsQuery.data]);
+
   const whatsappUrl = restaurant?.whatsapp_number
     ? buildWhatsAppLink(
         restaurant.whatsapp_number,
@@ -24,29 +93,40 @@ export function BookingHomePage() {
       )
     : null;
 
+  const handlePartySizeChange = (next: number) => {
+    const clamped = Math.max(1, Math.min(100, next));
+    setPartySize(clamped);
+    setSelectedSlot(null);
+  };
+
+  const handleLocationChange = (value: string) => {
+    setLocationFilter(value);
+    setSelectedSlot(null);
+  };
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 space-y-8">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-primary px-6 py-12 text-primary-foreground shadow-sm sm:px-12 sm:py-16">
+      <section className="relative overflow-hidden rounded-3xl bg-primary px-6 py-10 text-primary-foreground shadow-sm sm:px-12 sm:py-12">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative max-w-2xl">
-          <Badge className="mb-4 border-accent/30 bg-accent/20 text-accent">
+          <Badge className="mb-3 border-accent/30 bg-accent/20 text-accent">
             {displayName}
           </Badge>
-          <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-5xl">
+          <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">
             Sua mesa reservada com conforto e praticidade.
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-primary-foreground/85 sm:text-base">
             {restaurant?.description?.trim()
               ? restaurant.description
-              : 'Consulte a disponibilidade real do restaurante, escolha a data, o horário, a quantidade de pessoas e o ambiente ideal para sua experiência.'}
+              : 'Consulte a disponibilidade real, escolha a data, o horário, a quantidade de pessoas e o ambiente desejado.'}
           </p>
 
           {(restaurant?.address || restaurant?.phone) && (
-            <div className="mt-5 flex flex-wrap gap-4 text-xs text-primary-foreground/80">
+            <div className="mt-4 flex flex-wrap gap-4 text-xs text-primary-foreground/80">
               {restaurant.address && (
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
@@ -62,109 +142,267 @@ export function BookingHomePage() {
             </div>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {whatsappUrl && (
-              <Button asChild variant="accent" size="lg">
+          {whatsappUrl && (
+            <div className="mt-6">
+              <Button asChild variant="accent">
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Falar no WhatsApp
                 </a>
               </Button>
-            )}
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-primary-foreground/25 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
-            >
-              <Link to="/admin/login">Acesso administrativo</Link>
-            </Button>
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Informações & legenda */}
-      <section className="mt-8 grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <CalendarDays className="h-5 w-5 text-primary" aria-hidden="true" />
-              Calendário e Formulário de Reserva
-            </CardTitle>
-            <CardDescription>
-              A consulta real de disponibilidade e o formulário de solicitação serão ativados nas
-              Etapas 6 a 8 — nenhuma vaga simulada é exibida.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            <div className="grid gap-3 sm:grid-cols-3">
-              {[
-                {
-                  icon: Clock,
-                  title: 'Horários reais',
-                  desc: 'Múltiplos turnos por dia e antecedência configurável.',
-                },
-                {
-                  icon: Users,
-                  title: 'Capacidade flexível',
-                  desc: 'Controle por reserva, por dia, horário e simultaneidade.',
-                },
-                {
-                  icon: MapPin,
-                  title: 'Ambientes dinâmicos',
-                  desc: 'Localizações e mesas gerenciadas pelo restaurante.',
-                },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="rounded-2xl border border-border bg-background p-4">
-                  <Icon className="h-4 w-4 text-accent mb-2" aria-hidden="true" />
-                  <p className="text-sm font-semibold text-foreground">{title}</p>
-                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{desc}</p>
+      {/* Consulta real de disponibilidade */}
+      {restaurantQuery.isLoading ? (
+        <LoadingState label="Carregando informações do restaurante..." />
+      ) : !restaurant ? (
+        <EmptyState
+          icon={CalendarDays}
+          title="Restaurante ainda não disponível"
+          description="Não foi possível carregar as configurações públicas do restaurante no momento."
+        />
+      ) : (
+        <section className="grid gap-6 lg:grid-cols-12" aria-label="Consulta de disponibilidade">
+          {/* Coluna esquerda: Filtros + Calendário */}
+          <Card className="lg:col-span-7">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CalendarDays className="h-5 w-5 text-primary" aria-hidden="true" />
+                Consultar disponibilidade
+              </CardTitle>
+              <CardDescription>
+                A disponibilidade abaixo é consultada em tempo real considerando quantidade de
+                pessoas, localização, horários e bloqueios.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-6">
+              {/* Filtros: Pessoas e Localização */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="booking-party-size" className="flex items-center gap-1.5">
+                    <Users className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    Quantidade de pessoas
+                  </Label>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Diminuir pessoas"
+                      disabled={partySize <= 1}
+                      onClick={() => handlePartySizeChange(partySize - 1)}
+                    >
+                      <Minus className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                    <input
+                      id="booking-party-size"
+                      type="number"
+                      min={1}
+                      max={100}
+                      value={partySize}
+                      onChange={(e) => handlePartySizeChange(Number(e.target.value) || 1)}
+                      className="h-10 w-full rounded-xl border border-input bg-card text-center text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Aumentar pessoas"
+                      onClick={() => handlePartySizeChange(partySize + 1)}
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </div>
                 </div>
-              ))}
-            </div>
 
-            <div className="rounded-2xl border border-border bg-background/70 p-4">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Legenda de disponibilidade do calendário
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {LEGEND_ITEMS.map((item) => (
-                  <span
-                    key={item.label}
-                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${item.badgeClass}`}
+                <div className="space-y-1.5">
+                  <Label htmlFor="booking-location" className="flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    Localização desejada
+                  </Label>
+                  <select
+                    id="booking-location"
+                    value={locationFilter}
+                    onChange={(e) => handleLocationChange(e.target.value)}
+                    disabled={locationsQuery.isLoading || locations.length === 0}
+                    className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
                   >
-                    <span className={`h-2 w-2 rounded-full ${item.dotClass}`} aria-hidden="true" />
-                    {item.label}
-                  </span>
-                ))}
+                    <option value="all">Qualquer ambiente disponível</option>
+                    {locations.map((loc) => (
+                      <option key={loc.id} value={loc.id}>
+                        {loc.name} (até {loc.max_capacity} pess.)
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
-              Privacidade e Dados
-            </CardTitle>
-            <CardDescription>
-              Em conformidade com a LGPD, seus dados pessoais nunca são expostos em consultas
-              públicas de disponibilidade.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="text-xs leading-relaxed text-muted-foreground space-y-3">
-            <p>
-              Nome, telefone/WhatsApp e e-mail opcional serão utilizados exclusivamente para
-              identificar, confirmar e atender sua reserva.
-            </p>
-            <p>
-              O botão de WhatsApp apenas abre uma conversa com a mensagem preenchida; o envio é
-              sempre realizado pelo próprio cliente.
-            </p>
-          </CardContent>
-        </Card>
-      </section>
+              {locationsQuery.isSuccess && locations.length === 0 ? (
+                <EmptyState
+                  icon={MapPin}
+                  title="Nenhuma localização ativa"
+                  description="O restaurante ainda não cadastrou ambientes disponíveis para reserva no painel administrativo."
+                />
+              ) : monthQuery.isError ? (
+                <ErrorState
+                  description="Não foi possível consultar o calendário agora. Tente novamente."
+                  onRetry={() => void monthQuery.refetch()}
+                />
+              ) : (
+                <AvailabilityCalendar
+                  year={calYear}
+                  month={calMonth}
+                  timezone={timezone}
+                  selectedDate={selectedDate}
+                  availability={monthQuery.data ?? []}
+                  isLoading={monthQuery.isLoading || monthQuery.isFetching}
+                  onChangeMonth={(nextYear, nextMonth) => {
+                    setCalYear(nextYear);
+                    setCalMonth(nextMonth);
+                  }}
+                  onSelectDate={(isoDate) => {
+                    setSelectedDate(isoDate);
+                    setSelectedSlot(null);
+                  }}
+                />
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Coluna direita: Horários disponíveis da data */}
+          <Card className="lg:col-span-5 flex flex-col">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
+                {selectedDate ? `Horários em ${formatDateBR(selectedDate)}` : 'Horários disponíveis'}
+              </CardTitle>
+              <CardDescription>
+                {selectedDate
+                  ? `Opções livres para ${partySize} pessoa(s)${
+                      selectedLocationId
+                        ? ` em ${locations.find((l) => l.id === selectedLocationId)?.name ?? ''}`
+                        : ''
+                    }.`
+                  : 'Selecione uma data verde ou amarela no calendário para ver os horários.'}
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="flex-1 flex flex-col gap-4">
+              {!selectedDate ? (
+                <EmptyState
+                  icon={CalendarDays}
+                  title="Escolha uma data"
+                  description="Toque em um dia disponível no calendário ao lado para consultar os horários e ambientes livres."
+                  className="flex-1 py-10"
+                />
+              ) : slotsQuery.isLoading || slotsQuery.isFetching ? (
+                <LoadingState label="Buscando horários livres..." />
+              ) : slotsQuery.isError ? (
+                <ErrorState onRetry={() => void slotsQuery.refetch()} />
+              ) : groupedSlots.length === 0 ? (
+                <EmptyState
+                  icon={Clock}
+                  title="Sem horários livres"
+                  description="Não há horários disponíveis para essa combinação de data, pessoas e localização. Tente outra data ou ambiente."
+                  className="flex-1 py-8"
+                />
+              ) : (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-3 gap-2">
+                    {groupedSlots.map(([time, opts]) => {
+                      const isActive = selectedSlot?.time === time;
+                      const first = opts[0]!;
+                      return (
+                        <button
+                          key={time}
+                          type="button"
+                          onClick={() =>
+                            setSelectedSlot({
+                              time,
+                              locationId: first.locationId,
+                              locationName: first.locationName,
+                            })
+                          }
+                          aria-pressed={isActive}
+                          className={cn(
+                            'flex h-11 flex-col items-center justify-center rounded-xl border text-sm font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                            isActive
+                              ? 'bg-primary text-primary-foreground border-primary shadow-xs'
+                              : 'bg-background text-foreground border-border hover:border-primary/40 hover:bg-available-bg hover:text-available-text'
+                          )}
+                        >
+                          {time}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {selectedSlot && (
+                    <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 space-y-3">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                        Ambientes disponíveis às {selectedSlot.time}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {(
+                          groupedSlots.find(([t]) => t === selectedSlot.time)?.[1] ?? []
+                        ).map((opt) => {
+                          const chosen = selectedSlot.locationId === opt.locationId;
+                          return (
+                            <button
+                              key={opt.locationId}
+                              type="button"
+                              onClick={() =>
+                                setSelectedSlot({
+                                  time: selectedSlot.time,
+                                  locationId: opt.locationId,
+                                  locationName: opt.locationName,
+                                })
+                              }
+                              className={cn(
+                                'rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
+                                chosen
+                                  ? 'bg-primary text-primary-foreground border-primary'
+                                  : 'bg-card text-foreground border-border hover:bg-secondary'
+                              )}
+                            >
+                              {opt.locationName}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        Seleção pronta: <strong>{formatDateBR(selectedDate)}</strong> às{' '}
+                        <strong>{selectedSlot.time}</strong> •{' '}
+                        <strong>{partySize} pessoa(s)</strong> •{' '}
+                        <strong>{selectedSlot.locationName}</strong>. O formulário de envio da
+                        reserva com protocolo será ativado na <strong>Etapa 8</strong>.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="mt-auto pt-4 border-t border-border flex items-start gap-2 text-[11px] text-muted-foreground">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-primary mt-0.5" aria-hidden="true" />
+                <p>
+                  Seus dados pessoais são protegidos conforme a{' '}
+                  <Link
+                    to="/privacidade"
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    Política de Privacidade (LGPD)
+                  </Link>
+                  .
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+      )}
     </div>
   );
 }

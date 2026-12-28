@@ -2,6 +2,16 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.7.0] - 2026-12-28
+
+### Adicionado
+- Queries públicas reais (`src/features/booking/use-booking-queries.ts`): `get_public_locations`, `get_month_availability` e `get_available_slots`.
+- Componente `AvailabilityCalendar` (`src/features/booking/availability-calendar.tsx`) responsivo e acessível com navegação por mês/ano, destaque do dia atual no fuso do restaurante e indicadores verde/amarelo/vermelho/cinza com legendas.
+- Portal público (`/`) atualizado com seletor de quantidade de pessoas, filtro dinâmico de localizações e painel de horários/ambientes disponíveis reais (sem dados simulados).
+
+### Corrigido
+- `20261228000004_availability_engine.sql`: substituído `gen_random_bytes` por `gen_random_uuid()` nativo na geração do protocolo.
+
 ## [0.6.0] - 2026-12-28
 
 ### Adicionado
