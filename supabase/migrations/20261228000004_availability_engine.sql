@@ -61,7 +61,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
     SELECT 'RSV-' || to_char(p_date, 'YYYYMMDD') || '-' ||
-           upper(substring(encode(gen_random_bytes(3), 'hex') FROM 1 FOR 6));
+           upper(substring(replace(gen_random_uuid()::text, '-', '') FROM 1 FOR 6));
 $$;
 
 REVOKE ALL ON FUNCTION public.generate_reservation_protocol(DATE) FROM PUBLIC;
