@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { FieldLabel } from '@/components/shared/help-tip';
 import { Button } from '@/components/ui/button';
 import type { LocationRow } from '@/lib/database.types';
 import { getTodayIsoInTimezone } from '@/features/booking/availability-calendar';
@@ -138,12 +138,23 @@ export function ExceptionDialog({
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="exc-date">Data especial *</Label>
+              <FieldLabel
+                htmlFor="exc-date"
+                tip="Data específica em que os novos limites serão aplicados."
+              >
+                Data especial *
+              </FieldLabel>
               <Input id="exc-date" type="date" {...form.register('exception_date')} />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exc-loc">Escopo / Localização</Label>
+              <FieldLabel
+                htmlFor="exc-loc"
+                tip="Deixe em 'Restaurante inteiro' para valer para todos os ambientes ou selecione apenas um."
+                tipAlign="right"
+              >
+                Escopo / Localização
+              </FieldLabel>
               <select
                 id="exc-loc"
                 className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
@@ -161,7 +172,12 @@ export function ExceptionDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exc-res-day">Máx. reservas/dia</Label>
+              <FieldLabel
+                htmlFor="exc-res-day"
+                tip="Substitui o limite de reservas por dia apenas nesta data (se a regra estiver ativa)."
+              >
+                Máx. reservas/dia
+              </FieldLabel>
               <Input
                 id="exc-res-day"
                 type="number"
@@ -172,7 +188,13 @@ export function ExceptionDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exc-guests-day">Máx. pessoas/dia</Label>
+              <FieldLabel
+                htmlFor="exc-guests-day"
+                tip="Substitui o total máximo de pessoas aceitas no dia (ex.: subir de 40 para 60)."
+                tipAlign="right"
+              >
+                Máx. pessoas/dia
+              </FieldLabel>
               <Input
                 id="exc-guests-day"
                 type="number"
@@ -183,7 +205,12 @@ export function ExceptionDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exc-guests-res">Máx. pessoas/reserva</Label>
+              <FieldLabel
+                htmlFor="exc-guests-res"
+                tip="Substitui o limite de pessoas permitidas em uma única reserva nessa data."
+              >
+                Máx. pessoas/reserva
+              </FieldLabel>
               <Input
                 id="exc-guests-res"
                 type="number"
@@ -194,7 +221,13 @@ export function ExceptionDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exc-res-slot">Máx. reservas/horário</Label>
+              <FieldLabel
+                htmlFor="exc-res-slot"
+                tip="Substitui o máximo de reservas que podem começar no mesmo horário."
+                tipAlign="right"
+              >
+                Máx. reservas/horário
+              </FieldLabel>
               <Input
                 id="exc-res-slot"
                 type="number"
@@ -205,7 +238,12 @@ export function ExceptionDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exc-conc">Capacidade simultânea</Label>
+              <FieldLabel
+                htmlFor="exc-conc"
+                tip="Substitui a capacidade simultânea máxima do restaurante nessa data."
+              >
+                Capacidade simultânea
+              </FieldLabel>
               <Input
                 id="exc-conc"
                 type="number"
@@ -216,7 +254,13 @@ export function ExceptionDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="exc-loc-cap">Capacidade da localização</Label>
+              <FieldLabel
+                htmlFor="exc-loc-cap"
+                tip="Substitui a capacidade apenas da localização selecionada acima nessa data."
+                tipAlign="right"
+              >
+                Capacidade da localização
+              </FieldLabel>
               <Input
                 id="exc-loc-cap"
                 type="number"
@@ -229,7 +273,12 @@ export function ExceptionDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="exc-notes">Observação / motivo</Label>
+            <FieldLabel
+              htmlFor="exc-notes"
+              tip="Anotação para identificar o motivo da exceção (ex.: Dia das Mães, Réveillon)."
+            >
+              Observação / motivo
+            </FieldLabel>
             <Textarea
               id="exc-notes"
               placeholder="Ex.: Dia das Mães, Réveillon, evento especial..."

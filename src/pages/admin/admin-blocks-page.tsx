@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ban, CalendarPlus, Plus, Power, RotateCcw, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { TabIntro } from '@/components/shared/help-tip';
 import { EmptyState, ErrorState, LoadingState } from '@/components/shared/state-views';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -289,6 +290,11 @@ export function AdminBlocksPage() {
 
         {/* ABA BLOQUEIOS */}
         <TabsContent value="blocks" className="space-y-4">
+          <TabIntro
+            title="Aba Bloqueios"
+            description="Fecha imediatamente um dia inteiro, horário específico, intervalo de datas ou apenas uma localização para novas reservas (feriados, reformas, eventos privados)."
+            tip="Bloqueios não cancelam reservas já existentes automaticamente — o sistema exibe um alerta caso haja reservas afetadas."
+          />
           <div className="flex justify-end">
             <Button disabled={!canEdit} onClick={() => setBlockDialogOpen(true)}>
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -393,6 +399,11 @@ export function AdminBlocksPage() {
 
         {/* ABA EXCEÇÕES */}
         <TabsContent value="exceptions" className="space-y-4">
+          <TabIntro
+            title="Aba Exceções por Data"
+            description="Permite alterar limites apenas em datas específicas (ex.: aumentar a capacidade diária de 40 para 60 pessoas no Dia das Mães ou reduzir em um evento)."
+            tip="Somente os campos preenchidos na exceção são sobrescritos; os demais continuam seguindo as regras gerais."
+          />
           <div className="flex justify-end">
             <Button disabled={!canEdit} onClick={() => setExceptionDialogOpen(true)}>
               <Plus className="h-4 w-4" aria-hidden="true" />

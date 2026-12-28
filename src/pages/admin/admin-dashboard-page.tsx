@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { TabIntro } from '@/components/shared/help-tip';
 import { StatCard } from '@/components/shared/stat-card';
 import { ReservationStatusBadge } from '@/components/shared/status-badge';
 import { EmptyState, ErrorState, LoadingState } from '@/components/shared/state-views';
@@ -323,6 +324,12 @@ export function AdminDashboardPage() {
             </Button>
           </>
         }
+      />
+
+      <TabIntro
+        title="Sobre esta página — Dashboard"
+        description="Visão geral em tempo real do movimento de reservas de hoje, da semana e do mês, incluindo taxa de ocupação estimada, gráficos de demanda e lista das próximas reservas do dia."
+        tip="Use 'Exportar CSV (mês)' para baixar o relatório compatível com Excel (protegido contra fórmulas indevidas)."
       />
 
       {reservationsQuery.isLoading ? (

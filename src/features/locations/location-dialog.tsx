@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { FieldLabel } from '@/components/shared/help-tip';
 import { Button } from '@/components/ui/button';
 import type { LocationRow } from '@/lib/database.types';
 import {
@@ -85,7 +85,12 @@ export function LocationDialog({
           noValidate
         >
           <div className="space-y-1.5">
-            <Label htmlFor="loc-name">Nome *</Label>
+            <FieldLabel
+              htmlFor="loc-name"
+              tip="Nome exibido ao cliente na escolha do ambiente (ex.: Área interna, Varanda, Jardim)."
+            >
+              Nome *
+            </FieldLabel>
             <Input
               id="loc-name"
               placeholder="Ex.: Varanda"
@@ -97,7 +102,12 @@ export function LocationDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="loc-desc">Descrição</Label>
+            <FieldLabel
+              htmlFor="loc-desc"
+              tip="Descrição opcional com características do ambiente (ex.: coberta, ao ar livre, climatizada)."
+            >
+              Descrição
+            </FieldLabel>
             <Textarea
               id="loc-desc"
               placeholder="Detalhes do ambiente exibidos ao cliente (opcional)..."
@@ -107,7 +117,12 @@ export function LocationDialog({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="loc-cap">Capacidade máxima (pessoas) *</Label>
+              <FieldLabel
+                htmlFor="loc-cap"
+                tip="Total máximo de pessoas permitidas ao mesmo tempo neste ambiente (usado quando a regra de capacidade por localização estiver ativa)."
+              >
+                Capacidade máxima (pessoas) *
+              </FieldLabel>
               <Input
                 id="loc-cap"
                 type="number"
@@ -122,7 +137,13 @@ export function LocationDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="loc-order">Ordem de exibição</Label>
+              <FieldLabel
+                htmlFor="loc-order"
+                tip="Define a posição da localização na lista pública (números menores aparecem primeiro)."
+                tipAlign="right"
+              >
+                Ordem de exibição
+              </FieldLabel>
               <Input
                 id="loc-order"
                 type="number"

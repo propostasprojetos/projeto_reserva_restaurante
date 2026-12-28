@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { FieldLabel, HelpTip, TabIntro } from '@/components/shared/help-tip';
 import { LoadingState } from '@/components/shared/state-views';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -372,6 +373,11 @@ export function AdminSettingsPage() {
 
         {/* TAB 1: Identidade & Contato */}
         <TabsContent value="identity" className="space-y-6">
+          <TabIntro
+            title="Aba Identidade"
+            description="Define como o restaurante aparece para os clientes no portal público de reservas: logotipo, nome, descrição, endereço, telefone, WhatsApp e texto padrão da mensagem."
+            tip="Use sempre o formato internacional no WhatsApp (ex.: 5531999999999) para o botão funcionar em qualquer celular."
+          />
           <Card>
             <CardHeader>
               <CardTitle>Dados principais e logotipo</CardTitle>
@@ -394,7 +400,10 @@ export function AdminSettingsPage() {
                   )}
                 </div>
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-foreground">Logotipo do restaurante</p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-sm font-medium text-foreground">Logotipo do restaurante</p>
+                    <HelpTip text="Imagem exibida no topo do portal público e na aba do cliente. Aceita PNG, JPG, WEBP ou SVG de até 2 MB." />
+                  </div>
                   <p className="text-xs text-muted-foreground">
                     PNG, JPG, WEBP ou SVG (máximo 2 MB). Recomendado formato quadrado.
                   </p>
@@ -442,7 +451,12 @@ export function AdminSettingsPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5 sm:col-span-2">
-                  <Label htmlFor="name">Nome do restaurante *</Label>
+                  <FieldLabel
+                    htmlFor="name"
+                    tip="Nome oficial exibido no cabeçalho do portal público, no painel administrativo e nas mensagens de reserva."
+                  >
+                    Nome do restaurante *
+                  </FieldLabel>
                   <Input id="name" disabled={!canEdit} {...form.register('name')} />
                   {form.formState.errors.name && (
                     <p className="text-xs text-full-text">{form.formState.errors.name.message}</p>
@@ -450,7 +464,12 @@ export function AdminSettingsPage() {
                 </div>
 
                 <div className="space-y-1.5 sm:col-span-2">
-                  <Label htmlFor="description">Descrição</Label>
+                  <FieldLabel
+                    htmlFor="description"
+                    tip="Breve apresentação exibida no banner principal da página de reservas (ex.: culinária, ambiente, diferencial)."
+                  >
+                    Descrição
+                  </FieldLabel>
                   <Textarea
                     id="description"
                     placeholder="Conte um pouco sobre o restaurante e a experiência oferecida..."
@@ -460,7 +479,12 @@ export function AdminSettingsPage() {
                 </div>
 
                 <div className="space-y-1.5 sm:col-span-2">
-                  <Label htmlFor="address">Endereço completo</Label>
+                  <FieldLabel
+                    htmlFor="address"
+                    tip="Endereço físico mostrado ao cliente no topo do portal público para facilitar a chegada."
+                  >
+                    Endereço completo
+                  </FieldLabel>
                   <Input
                     id="address"
                     placeholder="Rua, número, bairro, cidade - UF"
@@ -470,7 +494,12 @@ export function AdminSettingsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="phone">Telefone exibido</Label>
+                  <FieldLabel
+                    htmlFor="phone"
+                    tip="Telefone comercial exibido como contato informativo no portal público (não precisa ter DDI)."
+                  >
+                    Telefone exibido
+                  </FieldLabel>
                   <Input
                     id="phone"
                     placeholder="(11) 99999-9999"
@@ -484,7 +513,12 @@ export function AdminSettingsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="whatsapp_number">WhatsApp (formato internacional)</Label>
+                  <FieldLabel
+                    htmlFor="whatsapp_number"
+                    tip="Número usado nos links wa.me do portal público e da confirmação. Informe DDI + DDD + número, apenas dígitos (ex.: 5531999999999)."
+                  >
+                    WhatsApp (formato internacional)
+                  </FieldLabel>
                   <Input
                     id="whatsapp_number"
                     placeholder="5511999999999"
@@ -518,7 +552,12 @@ export function AdminSettingsPage() {
             </CardHeader>
             <CardContent className="grid gap-4 lg:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="whatsapp_template">Template (opcional)</Label>
+                <FieldLabel
+                  htmlFor="whatsapp_template"
+                  tip="Texto pré-preenchido ao abrir conversa no WhatsApp. Use as variáveis {{protocolo}}, {{nome}}, {{data}}, {{horario}}, {{pessoas}}, {{localizacao}} e {{status}}."
+                >
+                  Template (opcional)
+                </FieldLabel>
                 <Textarea
                   id="whatsapp_template"
                   className="min-h-40 font-mono text-xs"
@@ -538,7 +577,12 @@ export function AdminSettingsPage() {
         </TabsContent>
 
         {/* TAB 2: Cores */}
-        <TabsContent value="theme">
+        <TabsContent value="theme" className="space-y-6">
+          <TabIntro
+            title="Aba Cores"
+            description="Personaliza a identidade visual do portal público e do painel administrativo. O contraste do texto em botões é ajustado automaticamente."
+            tip="Alterar uma cor aqui mostra a prévia na hora; clique em 'Salvar configurações' para gravar para os clientes."
+          />
           <Card>
             <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -567,7 +611,9 @@ export function AdminSettingsPage() {
                     key={name}
                     className="rounded-2xl border border-border bg-background p-4 space-y-2.5"
                   >
-                    <Label htmlFor={name}>{label}</Label>
+                    <FieldLabel htmlFor={name} tip={hint}>
+                      {label}
+                    </FieldLabel>
                     <div className="flex items-center gap-2.5">
                       <input
                         type="color"
@@ -600,7 +646,12 @@ export function AdminSettingsPage() {
         </TabsContent>
 
         {/* TAB 3: Operação */}
-        <TabsContent value="operation">
+        <TabsContent value="operation" className="space-y-6">
+          <TabIntro
+            title="Aba Operação"
+            description="Controla como o motor de reservas funciona no dia a dia: fuso horário, aprovação manual ou automática, expiração de pendentes, modo de controle (localização ou mesas), durações e antecedência."
+            tip="No modo Manual, reservas pendentes seguram vaga até expirar ou serem aprovadas pela equipe."
+          />
           <Card>
             <CardHeader>
               <CardTitle>Parâmetros gerais de reserva</CardTitle>
@@ -610,7 +661,12 @@ export function AdminSettingsPage() {
             </CardHeader>
             <CardContent className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="timezone">Fuso horário</Label>
+                <FieldLabel
+                  htmlFor="timezone"
+                  tip="Fuso horário usado para calcular 'hoje', antecedência mínima e exibição dos horários nas reservas."
+                >
+                  Fuso horário
+                </FieldLabel>
                 <select
                   id="timezone"
                   disabled={!canEdit}
@@ -626,7 +682,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="approval_mode">Modo de aprovação</Label>
+                <FieldLabel
+                  htmlFor="approval_mode"
+                  tip="Automático confirma reservas válidas na hora. Manual deixa cada pedido como 'Pendente' até alguém aprovar no painel."
+                >
+                  Modo de aprovação
+                </FieldLabel>
                 <select
                   id="approval_mode"
                   disabled={!canEdit}
@@ -639,9 +700,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="pending_expiration_minutes">
+                <FieldLabel
+                  htmlFor="pending_expiration_minutes"
+                  tip="Por quantos minutos uma solicitação pendente reserva vaga provisoriamente. Após esse prazo, expira automaticamente e libera a vaga."
+                >
                   Expiração de pendentes (minutos)
-                </Label>
+                </FieldLabel>
                 <Input
                   id="pending_expiration_minutes"
                   type="number"
@@ -656,7 +720,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="capacity_mode">Modo de controle de capacidade</Label>
+                <FieldLabel
+                  htmlFor="capacity_mode"
+                  tip="Modo A valida apenas o total de pessoas de cada ambiente. Modo B exige uma mesa física livre compatível e impede sobreposição na mesma mesa."
+                >
+                  Modo de controle de capacidade
+                </FieldLabel>
                 <select
                   id="capacity_mode"
                   disabled={!canEdit}
@@ -669,7 +738,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="default_duration_min">Duração padrão (minutos)</Label>
+                <FieldLabel
+                  htmlFor="default_duration_min"
+                  tip="Tempo médio que cada reserva ocupa mesa/capacidade. Ex.: 120 min significa que uma reserva às 12:00 libera o espaço às 14:00."
+                >
+                  Duração padrão (minutos)
+                </FieldLabel>
                 <Input
                   id="default_duration_min"
                   type="number"
@@ -681,7 +755,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="slot_interval_min">Intervalo entre horários (minutos)</Label>
+                <FieldLabel
+                  htmlFor="slot_interval_min"
+                  tip="Espaçamento entre os horários exibidos ao cliente (ex.: 30 min gera 12:00, 12:30, 13:00...)."
+                >
+                  Intervalo entre horários (minutos)
+                </FieldLabel>
                 <Input
                   id="slot_interval_min"
                   type="number"
@@ -693,7 +772,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="min_advance_min">Antecedência mínima (minutos)</Label>
+                <FieldLabel
+                  htmlFor="min_advance_min"
+                  tip="Tempo mínimo de antecedência antes do horário desejado. Ex.: 60 min impede reservar em cima da hora."
+                >
+                  Antecedência mínima (minutos)
+                </FieldLabel>
                 <Input
                   id="min_advance_min"
                   type="number"
@@ -704,7 +788,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="max_advance_days">Antecedência máxima (dias)</Label>
+                <FieldLabel
+                  htmlFor="max_advance_days"
+                  tip="Quantos dias para frente no calendário ficam abertos para reserva (ex.: 60 dias)."
+                >
+                  Antecedência máxima (dias)
+                </FieldLabel>
                 <Input
                   id="max_advance_days"
                   type="number"
@@ -716,9 +805,12 @@ export function AdminSettingsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="low_availability_threshold">
+                <FieldLabel
+                  htmlFor="low_availability_threshold"
+                  tip="Define quando um dia fica amarelo ('Poucas vagas') no calendário público. Ex.: 25% marca amarelo quando sobrar até 25% dos horários livres."
+                >
                   Alerta de poucas vagas (% restante)
-                </Label>
+                </FieldLabel>
                 <Input
                   id="low_availability_threshold"
                   type="number"
@@ -736,7 +828,12 @@ export function AdminSettingsPage() {
         </TabsContent>
 
         {/* TAB 4: LGPD */}
-        <TabsContent value="privacy">
+        <TabsContent value="privacy" className="space-y-6">
+          <TabIntro
+            title="Aba LGPD"
+            description="Define por quanto tempo os dados pessoais de reservas encerradas são mantidos e permite complementar a Política de Privacidade pública com os dados do restaurante."
+            tip="Você pode simular e executar a anonimização de registros antigos na aba Auditoria e LGPD."
+          />
           <Card>
             <CardHeader>
               <CardTitle>Privacidade e Retenção de Dados (LGPD)</CardTitle>
@@ -746,7 +843,12 @@ export function AdminSettingsPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="data_retention_days">Prazo de retenção (dias)</Label>
+                <FieldLabel
+                  htmlFor="data_retention_days"
+                  tip="Prazo em dias para manter dados pessoais de reservas já encerradas (canceladas, expiradas, concluídas ou no-show) antes de ficarem elegíveis para anonimização."
+                >
+                  Prazo de retenção (dias)
+                </FieldLabel>
                 <Input
                   id="data_retention_days"
                   type="number"
@@ -758,9 +860,12 @@ export function AdminSettingsPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="privacy_policy_text">
+                <FieldLabel
+                  htmlFor="privacy_policy_text"
+                  tip="Texto extra exibido na página pública /privacidade (ex.: razão social, CNPJ e e-mail do responsável pelos dados)."
+                >
                   Informações complementares da Política de Privacidade
-                </Label>
+                </FieldLabel>
                 <Textarea
                   id="privacy_policy_text"
                   className="min-h-40"

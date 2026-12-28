@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { FieldLabel, HelpTip, TabIntro } from '@/components/shared/help-tip';
 import { ErrorState, LoadingState } from '@/components/shared/state-views';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -312,6 +313,12 @@ export function AdminSchedulePage() {
         }
       />
 
+      <TabIntro
+        title="Sobre esta página — Horários de Funcionamento"
+        description="Configure quais dias da semana o restaurante abre e os turnos disponíveis (você pode cadastrar mais de um turno no mesmo dia, como almoço e jantar). Dias sem turno ativo aparecem como fechados (cinza) no calendário público."
+        tip="Use 'Carregar modelo sugerido' para começar rápido ou 'Copiar p/ ter–sex' para replicar horários de almoço/jantar."
+      />
+
       {dirty && (
         <div
           role="status"
@@ -335,7 +342,12 @@ export function AdminSchedulePage() {
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-1.5">
-            <Label htmlFor="sched-duration">Duração padrão (min)</Label>
+            <FieldLabel
+              htmlFor="sched-duration"
+              tip="Quanto tempo cada reserva permanece ocupando a capacidade/mesa antes de liberar para outro cliente."
+            >
+              Duração padrão (min)
+            </FieldLabel>
             <Input
               id="sched-duration"
               type="number"
@@ -350,7 +362,12 @@ export function AdminSchedulePage() {
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="sched-interval">Intervalo padrão (min)</Label>
+            <FieldLabel
+              htmlFor="sched-interval"
+              tip="Passo padrão entre um horário inicial e o próximo (ex.: 30 min mostra 12:00, 12:30, 13:00...)."
+            >
+              Intervalo padrão (min)
+            </FieldLabel>
             <Input
               id="sched-interval"
               type="number"
@@ -365,7 +382,12 @@ export function AdminSchedulePage() {
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="sched-min-adv">Antecedência mínima (min)</Label>
+            <FieldLabel
+              htmlFor="sched-min-adv"
+              tip="Quantos minutos antes do horário o cliente precisa solicitar a reserva (ex.: 60 min)."
+            >
+              Antecedência mínima (min)
+            </FieldLabel>
             <Input
               id="sched-min-adv"
               type="number"
@@ -379,7 +401,12 @@ export function AdminSchedulePage() {
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="sched-max-adv">Antecedência máxima (dias)</Label>
+            <FieldLabel
+              htmlFor="sched-max-adv"
+              tip="Quantos dias futuros ficam liberados no calendário público."
+            >
+              Antecedência máxima (dias)
+            </FieldLabel>
             <Input
               id="sched-max-adv"
               type="number"
@@ -471,9 +498,13 @@ export function AdminSchedulePage() {
                         >
                           <div className="grid gap-3 sm:grid-cols-12 sm:items-end">
                             <div className="sm:col-span-3 space-y-1">
-                              <Label htmlFor={`open-${shift.localId}`} className="text-xs">
+                              <FieldLabel
+                                htmlFor={`open-${shift.localId}`}
+                                className="text-xs"
+                                tip="Horário de início em que o restaurante passa a aceitar reservas neste turno."
+                              >
                                 Abertura
-                              </Label>
+                              </FieldLabel>
                               <Input
                                 id={`open-${shift.localId}`}
                                 type="time"
@@ -486,9 +517,13 @@ export function AdminSchedulePage() {
                             </div>
 
                             <div className="sm:col-span-3 space-y-1">
-                              <Label htmlFor={`close-${shift.localId}`} className="text-xs">
+                              <FieldLabel
+                                htmlFor={`close-${shift.localId}`}
+                                className="text-xs"
+                                tip="Horário limite de encerramento do turno. Uma reserva só é exibida se terminar até este horário."
+                              >
                                 Fechamento
-                              </Label>
+                              </FieldLabel>
                               <Input
                                 id={`close-${shift.localId}`}
                                 type="time"
@@ -501,9 +536,13 @@ export function AdminSchedulePage() {
                             </div>
 
                             <div className="sm:col-span-3 space-y-1">
-                              <Label htmlFor={`step-${shift.localId}`} className="text-xs">
+                              <FieldLabel
+                                htmlFor={`step-${shift.localId}`}
+                                className="text-xs"
+                                tip="Se quiser um passo diferente só neste turno (ex.: 60 min no jantar), preencha aqui. Vazio usa o intervalo padrão."
+                              >
                                 Intervalo opcional (min)
-                              </Label>
+                              </FieldLabel>
                               <Input
                                 id={`step-${shift.localId}`}
                                 type="number"
@@ -534,6 +573,10 @@ export function AdminSchedulePage() {
                                 <Label htmlFor={`active-${shift.localId}`} className="text-xs">
                                   {shift.active ? 'Ativo' : 'Pausado'}
                                 </Label>
+                                <HelpTip
+                                  text="Desative para pausar temporariamente este turno sem precisar apagá-lo."
+                                  align="right"
+                                />
                               </div>
 
                               {canEdit && (

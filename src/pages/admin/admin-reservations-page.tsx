@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { HelpTip, TabIntro } from '@/components/shared/help-tip';
 import { ReservationStatusBadge } from '@/components/shared/status-badge';
 import { EmptyState, ErrorState, LoadingState } from '@/components/shared/state-views';
 import { Button } from '@/components/ui/button';
@@ -235,6 +236,12 @@ export function AdminReservationsPage() {
         }
       />
 
+      <TabIntro
+        title="Sobre esta página — Reservas"
+        description="Gerencie todas as reservas recebidas pelo portal público ou criadas manualmente. Você pode aprovar solicitações pendentes, editar dados (com revalidação automática de capacidade), registrar comparecimento/no-show, cancelar com motivo e abrir o histórico completo ou WhatsApp."
+        tip="Use os filtros de status, localização e período para agilizar o atendimento do dia."
+      />
+
       {/* Filtros */}
       <Card className="p-4 space-y-3">
         <div className="grid gap-3 md:grid-cols-12">
@@ -323,9 +330,12 @@ export function AdminReservationsPage() {
 
         <div className="grid gap-3 sm:grid-cols-2 md:max-w-md">
           <div className="space-y-1">
-            <label htmlFor="flt-from" className="text-[11px] font-medium text-muted-foreground">
-              Data inicial
-            </label>
+            <div className="flex items-center gap-1">
+              <label htmlFor="flt-from" className="text-[11px] font-medium text-muted-foreground">
+                Data inicial
+              </label>
+              <HelpTip text="Filtra reservas a partir desta data (inclusive)." />
+            </div>
             <Input
               id="flt-from"
               type="date"
@@ -338,9 +348,12 @@ export function AdminReservationsPage() {
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="flt-to" className="text-[11px] font-medium text-muted-foreground">
-              Data final
-            </label>
+            <div className="flex items-center gap-1">
+              <label htmlFor="flt-to" className="text-[11px] font-medium text-muted-foreground">
+                Data final
+              </label>
+              <HelpTip text="Filtra reservas até esta data (inclusive)." align="right" />
+            </div>
             <Input
               id="flt-to"
               type="date"

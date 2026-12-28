@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [1.1.0] - 2026-12-28
+
+### Adicionado
+- Componentes acessíveis `HelpTip`, `FieldLabel` e `TabIntro` (`src/components/shared/help-tip.tsx`), compatíveis com hover/foco no desktop e toque no celular (fecham ao tocar fora ou pressionar `Esc`).
+- Faixas explicativas (`TabIntro`) em todas as abas e páginas do painel administrativo (Dashboard, Reservas, Calendário, Localizações, Mesas, Horários, Regras, Bloqueios, Exceções, Auditoria, Solicitações LGPD, Retenção & Segurança e Configurações — Identidade, Cores, Operação e LGPD).
+- Balões explicativos (`?`) em todos os campos de formulário do painel administrativo, modais (Localização, Mesa, Reserva, Bloqueio, Exceção e Solicitação LGPD) e formulário público de reserva.
+
 ## [1.0.0] - 2026-12-28
 
 ### Adicionado

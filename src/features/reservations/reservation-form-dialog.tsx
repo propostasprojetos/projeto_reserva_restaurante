@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { FieldLabel } from '@/components/shared/help-tip';
 import { Button } from '@/components/ui/button';
 import type { LocationRow, ReservationRow, TableRow } from '@/lib/database.types';
 import { formatBrazilianPhone } from '@/lib/formatters';
@@ -216,7 +216,12 @@ export function ReservationFormDialog({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-date">Data *</Label>
+              <FieldLabel
+                htmlFor="adm-res-date"
+                tip="Data da reserva no fuso horário do restaurante."
+              >
+                Data *
+              </FieldLabel>
               <Input id="adm-res-date" type="date" {...form.register('reservation_date')} />
               {form.formState.errors.reservation_date && (
                 <p className="text-xs text-full-text">
@@ -226,7 +231,13 @@ export function ReservationFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-time">Horário *</Label>
+              <FieldLabel
+                htmlFor="adm-res-time"
+                tip="Horário de chegada do grupo. Precisa estar dentro de um turno ativo."
+                tipAlign="right"
+              >
+                Horário *
+              </FieldLabel>
               <Input id="adm-res-time" type="time" {...form.register('time')} />
               {form.formState.errors.time && (
                 <p className="text-xs text-full-text">{form.formState.errors.time.message}</p>
@@ -234,17 +245,33 @@ export function ReservationFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-party">Pessoas *</Label>
+              <FieldLabel
+                htmlFor="adm-res-party"
+                tip="Total de pessoas da reserva. Validado contra os limites diário, simultâneo e por reserva."
+              >
+                Pessoas *
+              </FieldLabel>
               <Input id="adm-res-party" type="number" min={1} {...form.register('party_size')} />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-dur">Duração (min) *</Label>
+              <FieldLabel
+                htmlFor="adm-res-dur"
+                tip="Tempo previsto de permanência (em minutos). Usado para calcular a capacidade simultânea."
+                tipAlign="right"
+              >
+                Duração (min) *
+              </FieldLabel>
               <Input id="adm-res-dur" type="number" min={15} {...form.register('duration_min')} />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-loc">Localização *</Label>
+              <FieldLabel
+                htmlFor="adm-res-loc"
+                tip="Ambiente escolhido para esta reserva (somente localizações ativas)."
+              >
+                Localização *
+              </FieldLabel>
               <select
                 id="adm-res-loc"
                 className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -265,7 +292,13 @@ export function ReservationFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-table">Mesa (opcional / Modo B)</Label>
+              <FieldLabel
+                htmlFor="adm-res-table"
+                tip="Opcional no Modo A. No Modo B, o sistema aloca uma mesa automaticamente se deixar em branco."
+                tipAlign="right"
+              >
+                Mesa (opcional / Modo B)
+              </FieldLabel>
               <select
                 id="adm-res-table"
                 className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -282,7 +315,12 @@ export function ReservationFormDialog({
 
             {!editingReservation && (
               <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="adm-res-status">Status inicial</Label>
+                <FieldLabel
+                  htmlFor="adm-res-status"
+                  tip="Confirmada ocupa vaga definitivamente. Pendente aguarda aprovação e respeita o prazo de expiração configurado."
+                >
+                  Status inicial
+                </FieldLabel>
                 <select
                   id="adm-res-status"
                   className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -295,7 +333,12 @@ export function ReservationFormDialog({
             )}
 
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="adm-res-name">Nome completo *</Label>
+              <FieldLabel
+                htmlFor="adm-res-name"
+                tip="Nome completo do responsável pela reserva."
+              >
+                Nome completo *
+              </FieldLabel>
               <Input id="adm-res-name" {...form.register('customer_name')} />
               {form.formState.errors.customer_name && (
                 <p className="text-xs text-full-text">
@@ -305,7 +348,12 @@ export function ReservationFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-phone">Telefone / WhatsApp *</Label>
+              <FieldLabel
+                htmlFor="adm-res-phone"
+                tip="Telefone/WhatsApp usado para contato rápido e geração do link de conversa."
+              >
+                Telefone / WhatsApp *
+              </FieldLabel>
               <Input
                 id="adm-res-phone"
                 type="tel"
@@ -323,12 +371,23 @@ export function ReservationFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="adm-res-email">E-mail (opcional)</Label>
+              <FieldLabel
+                htmlFor="adm-res-email"
+                tip="E-mail opcional do cliente para referência interna."
+                tipAlign="right"
+              >
+                E-mail (opcional)
+              </FieldLabel>
               <Input id="adm-res-email" type="email" {...form.register('customer_email')} />
             </div>
 
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="adm-res-notes">Observações</Label>
+              <FieldLabel
+                htmlFor="adm-res-notes"
+                tip="Pedidos especiais do cliente (aniversário, cadeira infantil, restrições alimentares etc.)."
+              >
+                Observações
+              </FieldLabel>
               <Textarea id="adm-res-notes" className="min-h-20" {...form.register('notes')} />
             </div>
           </div>

@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { FieldLabel } from '@/components/shared/help-tip';
 import { Button } from '@/components/ui/button';
 import type { BlockScope, LocationRow } from '@/lib/database.types';
 import { requireSupabase } from '@/lib/supabase';
@@ -238,7 +238,12 @@ export function BlockDialog({
             noValidate
           >
             <div className="space-y-1.5">
-              <Label htmlFor="blk-scope">Tipo de bloqueio *</Label>
+              <FieldLabel
+                htmlFor="blk-scope"
+                tip="Escolha se deseja fechar um dia inteiro, apenas um intervalo de horas, vários dias seguidos ou somente uma localização."
+              >
+                Tipo de bloqueio *
+              </FieldLabel>
               <select
                 id="blk-scope"
                 className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
@@ -253,15 +258,24 @@ export function BlockDialog({
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="blk-start">
+                <FieldLabel
+                  htmlFor="blk-start"
+                  tip="Primeiro dia em que o bloqueio entrará em vigor no calendário público."
+                >
                   {scope === 'full_day' ? 'Data *' : 'Data inicial *'}
-                </Label>
+                </FieldLabel>
                 <Input id="blk-start" type="date" {...form.register('start_date')} />
               </div>
 
               {scope !== 'full_day' && (
                 <div className="space-y-1.5">
-                  <Label htmlFor="blk-end">Data final *</Label>
+                  <FieldLabel
+                    htmlFor="blk-end"
+                    tip="Último dia em que o bloqueio permanece ativo (inclusive)."
+                    tipAlign="right"
+                  >
+                    Data final *
+                  </FieldLabel>
                   <Input id="blk-end" type="date" {...form.register('end_date')} />
                   {form.formState.errors.end_date && (
                     <p className="text-xs text-full-text">
@@ -275,11 +289,22 @@ export function BlockDialog({
             {scope === 'time_range' && (
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="blk-tstart">Horário inicial *</Label>
+                  <FieldLabel
+                    htmlFor="blk-tstart"
+                    tip="Horário de início do bloqueio (ex.: 18:00)."
+                  >
+                    Horário inicial *
+                  </FieldLabel>
                   <Input id="blk-tstart" type="time" {...form.register('start_time')} />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="blk-tend">Horário final *</Label>
+                  <FieldLabel
+                    htmlFor="blk-tend"
+                    tip="Horário de término do bloqueio (ex.: 23:00)."
+                    tipAlign="right"
+                  >
+                    Horário final *
+                  </FieldLabel>
                   <Input id="blk-tend" type="time" {...form.register('end_time')} />
                   {form.formState.errors.end_time && (
                     <p className="text-xs text-full-text">
@@ -291,9 +316,12 @@ export function BlockDialog({
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="blk-loc">
+              <FieldLabel
+                htmlFor="blk-loc"
+                tip="Deixe em 'Todo o restaurante' para bloquear todos os ambientes, ou escolha apenas um ambiente específico."
+              >
                 Localização {scope === 'location' ? '*' : '(opcional — vazio = todo restaurante)'}
-              </Label>
+              </FieldLabel>
               <select
                 id="blk-loc"
                 className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
@@ -318,7 +346,12 @@ export function BlockDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="blk-reason">Motivo *</Label>
+              <FieldLabel
+                htmlFor="blk-reason"
+                tip="Registro interno para a equipe saber por que o período foi fechado (ex.: feriado, reforma, evento privado)."
+              >
+                Motivo *
+              </FieldLabel>
               <Textarea
                 id="blk-reason"
                 placeholder="Ex.: Feriado municipal, evento privado, reforma na varanda..."

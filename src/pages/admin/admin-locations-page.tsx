@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { TabIntro } from '@/components/shared/help-tip';
 import { StatCard } from '@/components/shared/stat-card';
 import { EmptyState, ErrorState, LoadingState } from '@/components/shared/state-views';
 import { Badge } from '@/components/ui/badge';
@@ -390,6 +391,11 @@ export function AdminLocationsPage() {
 
           {/* ABA LOCALIZAÇÕES */}
           <TabsContent value="locations" className="space-y-4">
+            <TabIntro
+              title="Aba Localizações"
+              description="Cadastre e organize os ambientes do restaurante (ex.: Salão interno, Varanda, Jardim, Área reservada). Apenas localizações com status 'Ativa' aparecem no formulário público de reserva."
+              tip="Desativar ou arquivar um ambiente nunca cancela reservas já existentes — o sistema apenas alerta antes de confirmar."
+            />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-1.5">
                 {(
@@ -536,6 +542,11 @@ export function AdminLocationsPage() {
 
           {/* ABA MESAS */}
           <TabsContent value="tables" className="space-y-4">
+            <TabIntro
+              title="Aba Mesas Individuais (opcional — Modo B)"
+              description="Cadastre cada mesa física com mínimo e máximo de lugares. Quando o Modo B estiver ativo (em Configurações ou Regras), o sistema aloca mesas livres automaticamente e impede sobreposição na mesma mesa."
+              tip="Se preferir controlar apenas pelo limite total de cada ambiente (Modo A), você não precisa cadastrar mesas aqui."
+            />
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex flex-wrap gap-1.5">

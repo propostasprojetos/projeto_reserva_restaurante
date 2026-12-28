@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { FieldLabel, TabIntro } from '@/components/shared/help-tip';
 import { EmptyState, ErrorState, LoadingState } from '@/components/shared/state-views';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -27,7 +28,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -365,6 +365,11 @@ export function AdminAuditPage() {
 
         {/* ABA 1: LOGS */}
         <TabsContent value="logs" className="space-y-4">
+          <TabIntro
+            title="Aba Logs de Auditoria"
+            description="Histórico imutável de alterações administrativas (configurações, regras, horários, bloqueios, reservas e ações LGPD)."
+            tip="Clique em 'Ver dados' para inspecionar exatamente quais parâmetros foram registrados em cada ação."
+          />
           <Card className="p-4">
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="relative sm:col-span-2">
@@ -468,6 +473,11 @@ export function AdminAuditPage() {
 
         {/* ABA 2: SOLICITAÇÕES LGPD */}
         <TabsContent value="requests" className="space-y-4">
+          <TabIntro
+            title="Aba Solicitações LGPD"
+            description="Centralize pedidos de acesso, correção, anonimização ou exclusão enviados pelos clientes pela página pública /privacidade ou recebidos por WhatsApp/telefone."
+            tip="Atualize o status conforme o andamento para manter a rastreabilidade exigida pela LGPD."
+          />
           <div className="flex justify-end">
             <Button disabled={!canManageRequests} onClick={() => setNewReqOpen(true)}>
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -564,7 +574,13 @@ export function AdminAuditPage() {
         </TabsContent>
 
         {/* ABA 3: RETENÇÃO & CHECKLIST DE SEGURANÇA */}
-        <TabsContent value="retention" className="grid gap-6 lg:grid-cols-2">
+        <TabsContent value="retention" className="space-y-6">
+          <TabIntro
+            title="Aba Retenção & Segurança"
+            description="Gerencie o ciclo de vida dos dados pessoais antigos (anonimização segura preservando estatísticas) e confira as proteções técnicas ativas no sistema."
+            tip="Execute sempre 'Simular contagem' antes de confirmar qualquer anonimização definitiva."
+          />
+          <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
@@ -661,6 +677,7 @@ export function AdminAuditPage() {
               ))}
             </CardContent>
           </Card>
+          </div>
         </TabsContent>
       </Tabs>
 
@@ -675,7 +692,12 @@ export function AdminAuditPage() {
           </DialogHeader>
           <form onSubmit={(e) => void handleCreateRequest(e)} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="req-name">Nome do titular *</Label>
+              <FieldLabel
+                htmlFor="req-name"
+                tip="Nome completo do cliente ou titular que solicitou a ação sobre seus dados."
+              >
+                Nome do titular *
+              </FieldLabel>
               <Input
                 id="req-name"
                 value={reqName}
@@ -684,7 +706,12 @@ export function AdminAuditPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="req-contact">Contato (e-mail ou telefone) *</Label>
+              <FieldLabel
+                htmlFor="req-contact"
+                tip="E-mail ou telefone/WhatsApp usado para confirmar a identidade e responder ao titular."
+              >
+                Contato (e-mail ou telefone) *
+              </FieldLabel>
               <Input
                 id="req-contact"
                 value={reqContact}
@@ -693,7 +720,12 @@ export function AdminAuditPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="req-type">Tipo de solicitação</Label>
+              <FieldLabel
+                htmlFor="req-type"
+                tip="Selecione o direito previsto na LGPD que o titular está exercendo."
+              >
+                Tipo de solicitação
+              </FieldLabel>
               <select
                 id="req-type"
                 value={reqType}
@@ -708,7 +740,12 @@ export function AdminAuditPage() {
               </select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="req-notes">Detalhes</Label>
+              <FieldLabel
+                htmlFor="req-notes"
+                tip="Resumo do pedido (ex.: protocolo da reserva relacionada ou detalhe solicitado)."
+              >
+                Detalhes
+              </FieldLabel>
               <Textarea
                 id="req-notes"
                 value={reqNotes}

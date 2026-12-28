@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { FieldLabel } from '@/components/shared/help-tip';
 import { Button } from '@/components/ui/button';
 import type { LocationRow, TableRow } from '@/lib/database.types';
 import { tableSchema, type TableFormValues } from '@/features/locations/locations-schema';
@@ -90,7 +90,12 @@ export function TableDialog({
           noValidate
         >
           <div className="space-y-1.5">
-            <Label htmlFor="table-loc">Localização *</Label>
+            <FieldLabel
+              htmlFor="table-loc"
+              tip="Ambiente ao qual esta mesa física pertence."
+            >
+              Localização *
+            </FieldLabel>
             <select
               id="table-loc"
               className="flex h-11 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -112,7 +117,12 @@ export function TableDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="table-code">Número / identificação *</Label>
+            <FieldLabel
+              htmlFor="table-code"
+              tip="Identificação única da mesa dentro da localização (ex.: 01, M-02, V1)."
+            >
+              Número / identificação *
+            </FieldLabel>
             <Input
               id="table-code"
               placeholder="Ex.: 01, M-02, V1..."
@@ -125,7 +135,12 @@ export function TableDialog({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="table-seats">Lugares (máximo) *</Label>
+              <FieldLabel
+                htmlFor="table-seats"
+                tip="Quantidade máxima de pessoas que cabem confortavelmente nesta mesa."
+              >
+                Lugares (máximo) *
+              </FieldLabel>
               <Input id="table-seats" type="number" min={1} {...form.register('seats')} />
               {form.formState.errors.seats && (
                 <p className="text-xs text-full-text">{form.formState.errors.seats.message}</p>
@@ -133,7 +148,13 @@ export function TableDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="table-min-seats">Mínimo de pessoas *</Label>
+              <FieldLabel
+                htmlFor="table-min-seats"
+                tip="Mínimo de pessoas recomendado para alocar esta mesa (evita usar mesa de 10 lugares para 1 pessoa)."
+                tipAlign="right"
+              >
+                Mínimo de pessoas *
+              </FieldLabel>
               <Input
                 id="table-min-seats"
                 type="number"
@@ -149,7 +170,12 @@ export function TableDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="table-notes">Observações (opcional)</Label>
+            <FieldLabel
+              htmlFor="table-notes"
+              tip="Anotação interna opcional (ex.: próxima à janela, fácil acesso)."
+            >
+              Observações (opcional)
+            </FieldLabel>
             <Textarea
               id="table-notes"
               placeholder="Ex.: próxima à janela, acessível..."

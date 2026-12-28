@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarDays, ChevronLeft, ChevronRight, Plus, Users } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
+import { TabIntro } from '@/components/shared/help-tip';
 import { ReservationStatusBadge } from '@/components/shared/status-badge';
 import { EmptyState, ErrorState, LoadingState } from '@/components/shared/state-views';
 import { Button } from '@/components/ui/button';
@@ -176,6 +177,12 @@ export function AdminCalendarPage() {
             Nova reserva ({formatDateBR(selectedDate)})
           </Button>
         }
+      />
+
+      <TabIntro
+        title="Sobre esta página — Calendário Administrativo"
+        description="Acompanhe visualmente a ocupação do restaurante nas visões Diária, Semanal ou Mensal. Clique em qualquer dia para ver o total de reservas, pessoas esperadas e capacidade utilizada."
+        tip="Você pode filtrar por localização específica e criar uma reserva diretamente no dia selecionado."
       />
 
       {/* Barra de controles */}

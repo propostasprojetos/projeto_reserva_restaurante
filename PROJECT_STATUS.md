@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**v1.0.0 — Todas as 16 etapas concluídas!** Aplicação **Dona Ivone Butiquim — Reservas** pronta, validada (**23/23 testes unitários**, `typecheck` e `build` OK), documentada e enviada ao GitHub (`origin/main`).
+**v1.1.0 — Todas as 16 etapas + melhoria de usabilidade concluídas!** Incluídos balões explicativos (`?`) em todos os campos e faixas de explicação em cada aba/página do painel administrativo e do formulário público.
 
 ## Etapas Concluídas / Em Andamento
 

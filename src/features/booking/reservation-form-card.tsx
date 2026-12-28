@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { FieldLabel } from '@/components/shared/help-tip';
 import { Button } from '@/components/ui/button';
 import type { ReservationRpcResponse } from '@/lib/database.types';
 import { formatBrazilianPhone, formatDateBR } from '@/lib/formatters';
@@ -244,7 +244,12 @@ export function ReservationFormCard({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="cust-name">Nome completo *</Label>
+              <FieldLabel
+                htmlFor="cust-name"
+                tip="Informe seu nome completo para que nossa equipe identifique sua reserva na chegada."
+              >
+                Nome completo *
+              </FieldLabel>
               <Input
                 id="cust-name"
                 placeholder="Digite seu nome completo"
@@ -260,7 +265,12 @@ export function ReservationFormCard({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cust-phone">Telefone / WhatsApp *</Label>
+              <FieldLabel
+                htmlFor="cust-phone"
+                tip="Telefone com DDD e WhatsApp para eventual confirmação ou aviso sobre sua reserva."
+              >
+                Telefone / WhatsApp *
+              </FieldLabel>
               <Input
                 id="cust-phone"
                 type="tel"
@@ -282,7 +292,13 @@ export function ReservationFormCard({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cust-email">E-mail (opcional)</Label>
+              <FieldLabel
+                htmlFor="cust-email"
+                tip="Campo opcional caso deseje deixar um e-mail adicional de contato."
+                tipAlign="right"
+              >
+                E-mail (opcional)
+              </FieldLabel>
               <Input
                 id="cust-email"
                 type="email"
@@ -299,7 +315,12 @@ export function ReservationFormCard({
             </div>
 
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="cust-notes">Observações adicionais (opcional)</Label>
+              <FieldLabel
+                htmlFor="cust-notes"
+                tip="Use para informar ocasiões especiais, cadeira infantil, acessibilidade ou restrições alimentares."
+              >
+                Observações adicionais (opcional)
+              </FieldLabel>
               <Textarea
                 id="cust-notes"
                 placeholder="Aniversário, cadeira infantil, acessibilidade, restrições alimentares..."

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Info, Loader2, Save, SlidersHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/shared/page-header';
+import { HelpTip, TabIntro } from '@/components/shared/help-tip';
 import { ErrorState, LoadingState } from '@/components/shared/state-views';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,6 +20,7 @@ interface RuleCardItemProps {
   title: string;
   description: string;
   example: string;
+  tip: string;
   enabled: boolean;
   onToggle: (checked: boolean) => void;
   value?: number | null;
@@ -32,6 +34,7 @@ function RuleCardItem({
   title,
   description,
   example,
+  tip,
   enabled,
   onToggle,
   value,
@@ -44,9 +47,12 @@ function RuleCardItem({
       <CardContent className="p-5 space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1 min-w-0">
-            <Label htmlFor={id} className="text-base font-semibold text-foreground cursor-pointer">
-              {title}
-            </Label>
+            <div className="flex items-center gap-1.5">
+              <Label htmlFor={id} className="text-base font-semibold text-foreground cursor-pointer">
+                {title}
+              </Label>
+              <HelpTip text={tip} />
+            </div>
             <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
           </div>
           <Switch
@@ -235,6 +241,12 @@ export function AdminRulesPage() {
         }
       />
 
+      <TabIntro
+        title="Sobre esta página — Regras de Capacidade"
+        description="Este é o coração da flexibilidade do sistema. Ligue ou desligue cada regra conforme o funcionamento do restaurante; todas as regras ligadas são verificadas ao mesmo tempo no banco de dados."
+        tip="Para alterar um limite apenas em um feriado ou evento especial, use a aba Bloqueios e Exceções."
+      />
+
       <Card className="bg-primary/5 border-primary/15">
         <CardHeader className="py-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -269,6 +281,7 @@ export function AdminRulesPage() {
             title="Máximo de reservas por dia"
             description="Limita a quantidade total de reservas válidas (pendentes ou confirmadas) na mesma data."
             example="Com limite 4, após 4 reservas registradas no dia, novas solicitações são bloqueadas."
+            tip="Use quando quiser controlar o número de grupos/mesas atendidos no dia, independentemente do tamanho de cada grupo."
             enabled={form.enable_max_reservations_per_day}
             onToggle={(v) => setForm((p) => ({ ...p, enable_max_reservations_per_day: v }))}
             value={form.max_reservations_per_day}
@@ -282,6 +295,7 @@ export function AdminRulesPage() {
             title="Máximo de pessoas por dia"
             description="Limita a soma total de convidados de todas as reservas válidas na data."
             example="Com limite 40 e 30 pessoas já reservadas, uma nova de 15 é rejeitada e uma de 10 é aceita."
+            tip="Ideal para controlar o volume total de clientes no dia conforme sua equipe ou estoque."
             enabled={form.enable_max_guests_per_day}
             onToggle={(v) => setForm((p) => ({ ...p, enable_max_guests_per_day: v }))}
             value={form.max_guests_per_day}
@@ -295,6 +309,7 @@ export function AdminRulesPage() {
             title="Máximo de pessoas por reserva"
             description="Define o tamanho máximo permitido para uma única solicitação de reserva."
             example="Com limite 20, reservas para 21 ou mais pessoas são bloqueadas."
+            tip="Grupos maiores que esse limite podem ser encaminhados para contato direto pelo WhatsApp."
             enabled={form.enable_max_guests_per_res}
             onToggle={(v) => setForm((p) => ({ ...p, enable_max_guests_per_res: v }))}
             value={form.max_guests_per_reservation}
@@ -310,6 +325,7 @@ export function AdminRulesPage() {
             title="Máximo de reservas por horário"
             description="Controla quantas reservas podem iniciar no mesmo horário (ex.: às 12:00)."
             example="Com limite 3 às 12:00, a 4ª solicitação para 12:00 é redirecionada para outro horário."
+            tip="Ajuda a evitar que todos os grupos cheguem no mesmo minuto e sobrecarreguem a cozinha/recepção."
             enabled={form.enable_max_reservations_per_slot}
             onToggle={(v) => setForm((p) => ({ ...p, enable_max_reservations_per_slot: v }))}
             value={form.max_reservations_per_slot}
@@ -323,6 +339,7 @@ export function AdminRulesPage() {
             title="Capacidade simultânea"
             description="Calcula quantas pessoas estarão no restaurante ao mesmo tempo usando a duração real de cada reserva (sweep-line)."
             example="Limite 40: duas reservas de 20 pessoas das 12h às 14h bloqueiam 12h30, mas liberam 14h."
+            tip="Garante que a soma real de pessoas presentes ao mesmo tempo nunca ultrapasse a lotação da casa."
             enabled={form.enable_max_concurrent_guests}
             onToggle={(v) => setForm((p) => ({ ...p, enable_max_concurrent_guests: v }))}
             value={form.max_concurrent_guests}
@@ -336,6 +353,7 @@ export function AdminRulesPage() {
             title="Capacidade por localização (Modo A)"
             description="Respeita individualmente o limite de pessoas de cada ambiente cadastrado (Varanda, Área interna, Jardim etc.)."
             example="Varanda com limite de 15 pessoas impede reservas sobrepostas que ultrapassem 15 lugares."
+            tip="A capacidade de cada ambiente é definida na página Localizações e Mesas."
             enabled={form.enable_location_capacity}
             onToggle={(v) => setForm((p) => ({ ...p, enable_location_capacity: v }))}
             disabled={!canEdit}
@@ -346,6 +364,7 @@ export function AdminRulesPage() {
             title="Alocação por mesas individuais (Modo B)"
             description="Exige uma mesa física livre compatível com a quantidade de pessoas e impede sobreposição na mesma mesa (constraint PostgreSQL)."
             example="Também é ativado automaticamente se o modo em Configurações estiver como 'Modo B'."
+            tip="Cadastre as mesas na aba Mesas em Localizações e Mesas antes de ativar esta regra."
             enabled={form.enable_table_capacity}
             onToggle={(v) => setForm((p) => ({ ...p, enable_table_capacity: v }))}
             disabled={!canEdit}
