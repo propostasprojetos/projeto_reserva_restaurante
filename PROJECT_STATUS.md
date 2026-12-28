@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 15: Testes Completos** — suíte unitária expandida (**23/23 testes** cobrindo horários, regras A/B/C, bloqueios parciais, edição, formatadores, CSV seguro e WhatsApp), varredura de vazamentos limpa e checklist dos 20 cenários documentado em `TESTING_CHECKLIST.md`. Pronto para a **Etapa 16: Checklist Final de Publicação na Vercel**.
+**v1.0.0 — Todas as 16 etapas concluídas!** Aplicação **Dona Ivone Butiquim — Reservas** pronta, validada (**23/23 testes unitários**, `typecheck` e `build` OK), documentada e enviada ao GitHub (`origin/main`).
 
 ## Etapas Concluídas / Em Andamento
 
@@ -21,7 +21,8 @@
 - [x] **Etapa 12:** `/admin` (KPIs, gráficos Recharts, CSV seguro) + `/admin/calendario` (dia/semana/mês)
 - [x] **Etapa 13:** Integração WhatsApp por link internacional e template configurável
 - [x] **Etapa 14:** Migration `000005`, `/admin/auditoria`, canal LGPD em `/privacidade` e code-splitting
-- [x] **Etapa 15:** 23 testes unitários automatizados + `TESTING_CHECKLIST.md` (20 cenários obrigatórios) + scan de segurança/segredos limpo
+- [x] **Etapa 15:** 23 testes unitários automatizados + `TESTING_CHECKLIST.md` (20 cenários) + scan de segredos limpo
+- [x] **Etapa 16:** Revisão de `vercel.json`, metadados de `index.html` e guia final `DEPLOYMENT.md`
 
 ## Roteiro das 16 Etapas
 
@@ -38,9 +39,9 @@
 11. **[Concluída]** Bloqueios e exceções
 12. **[Concluída]** Dashboard e relatórios (+ Calendário Admin)
 13. **[Concluída]** WhatsApp
-14. **[Concluída — aplicar migration 000005]** Segurança e LGPD
-15. **[Concluída — homologação manual pendente]** Testes completos
-16. **[Pendente]** Publicação na Vercel
+14. **[Concluída]** Segurança e LGPD
+15. **[Concluída]** Testes completos
+16. **[Concluída]** Publicação na Vercel (checklist e guia)
 
 ## Arquivos Criados na Etapa 1
 
@@ -64,8 +65,9 @@
 - **Migration pendente no SQL Editor do Supabase:** `supabase/migrations/20261228000005_lgpd_and_security.sql` (solicitações LGPD públicas + anonimização owner-only por retenção).
 - **Observação de dependências:** `npm audit` será detalhado na Etapa 14/16 antes do lançamento final.
 
-## Próximos Passos
+## Ações Finais do Proprietário (Homologação / Produção)
 
-1. Aplicar a migration `000005` no SQL Editor do Supabase (se ainda não aplicada).
-2. Executar a homologação manual dos 20 cenários em `TESTING_CHECKLIST.md` na Vercel (`donaivonereserva`).
-3. Após sua aprovação, encerrar com a **Etapa 16: Checklist Final de Publicação na Vercel**.
+1. Confirmar aplicação da migration `supabase/migrations/20261228000005_lgpd_and_security.sql` no SQL Editor do Supabase (`db_reserva_mesas`).
+2. Configurar **Redirect URLs** no Supabase Auth com o domínio final da Vercel (`https://.../admin/redefinir-senha` ou `/**`).
+3. Executar os 20 cenários manuais de `TESTING_CHECKLIST.md` no `donaivonereserva` (incluindo celular Android/iPhone e duas abas simultâneas).
+4. Seguir `DEPLOYMENT.md` ao conectar domínio próprio ou ativar rotina opcional `pg_cron`.

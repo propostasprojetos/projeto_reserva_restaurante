@@ -49,3 +49,5 @@ Aplicação web independente, moderna, responsiva e preparada para produção pa
 - [BUSINESS_RULES.md](./BUSINESS_RULES.md) — regras flexíveis de reserva e concorrência
 - [PROJECT_STATUS.md](./PROJECT_STATUS.md) — status atual, etapas concluídas e próximos passos
 - [CHANGELOG.md](./CHANGELOG.md) — histórico de mudanças
+- [TESTING_CHECKLIST.md](./TESTING_CHECKLIST.md) — roteiro dos 20 cenários de teste
+- [DEPLOYMENT.md](./DEPLOYMENT.md) — guia de publicação, domínio/HTTPS e monitoramento (Vercel + Supabase)

@@ -1,7 +1,7 @@
 {
   "name": "sistema-reservas-restaurante",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Sistema web independente de gerenciamento de reservas de mesas para restaurantes.",
   "scripts": {

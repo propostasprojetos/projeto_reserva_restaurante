@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [1.0.0] - 2026-12-28
+
+### Adicionado
+- `DEPLOYMENT.md` com checklist completo de produção (5 migrations Supabase, variáveis Vercel, Redirect URLs, domínio/HTTPS, `pg_cron` opcional e monitoramento).
+- Atualização dos metadados de `index.html` para **Dona Ivone Butiquim | Reservas**.
+- Links de `TESTING_CHECKLIST.md` e `DEPLOYMENT.md` em `README.md`.
+- Conclusão formal das 16 etapas no `PROJECT_STATUS.md`.
+
 ## [0.15.0] - 2026-12-28
 
 ### Adicionado
