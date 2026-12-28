@@ -2,6 +2,17 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.2.0] - 2026-12-28
+
+### Adicionado
+- `supabase/config.toml` e migrations versionadas em `supabase/migrations/`:
+  - `20261228000001_initial_schema.sql`: 12 tabelas, índices, `btree_gist` (`EXCLUDE USING gist` para mesas individuais no Modo B), helpers de autorização e RLS restritiva sem exposição pública de PII.
+  - `20261228000002_bootstrap_restaurant.sql`: registro inicial idempotente do restaurante, regras padrão e função protegida `link_initial_owner`.
+- Tipagem TypeScript completa do banco em `src/lib/database.types.ts` e cliente tipado em `src/lib/supabase.ts`.
+- Contexto real de autenticação (`src/features/auth/auth-context.tsx`) com validação de vínculo ativo em `public.admin_users`.
+- Login administrativo real com React Hook Form + Zod, recuperação de senha (`/admin/login`), tela `/admin/redefinir-senha`, `ProtectedRoute` com bloqueio para usuários não autorizados e logout na sidebar/drawer.
+- Suporte a `VITE_SUPABASE_ANON_KEY` e `VITE_SUPABASE_PUBLISHABLE_KEY` em `src/lib/env.ts`.
+
 ## [0.1.0] - 2026-12-28
 
 ### Adicionado

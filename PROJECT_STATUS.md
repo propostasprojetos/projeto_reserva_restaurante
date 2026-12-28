@@ -3,23 +3,19 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 1: Análise e Estrutura Inicial** — **concluída e validada** (`npm install`, `npm run typecheck` e `npm run build` passaram sem erros). Aguardando dados do novo projeto Supabase para iniciar a **Etapa 2**.
+**Etapa 2: Supabase e Autenticação** — código, tipagem, login/recuperação/logout e migrations SQL concluídos e enviados ao GitHub. Pendente apenas aplicar as 2 migrations no banco remoto `db_reserva_mesas` (a porta `5432` do pooler deu timeout nesta rede) e criar o usuário `devfernandohsilva@gmail.com` no Auth.
 
 ## Etapas Concluídas / Em Andamento
 
-- [x] Análise do código legado de referência e relatório de reaproveitamento
-- [x] Limpeza dos arquivos desnecessários do SaaS antigo (preservando `.git`, `.gitattributes`, `.vscode`)
-- [x] Criação da estrutura React + TypeScript + Vite + Tailwind CSS v4
-- [x] Criação de tokens de design em 2 camadas (`#173D32`, `#C9A45C`, `#FFFFFF`, `#F7F7F2`)
-- [x] Criação dos primitivos de UI reutilizáveis em `src/components/ui/` (lowercase para Linux/Vercel)
-- [x] Criação dos layouts (`PublicLayout`, `AdminLayout`, `ProtectedRoute`), rotas públicas e administrativas
-- [x] Criação da documentação obrigatória (`README.md`, `ARCHITECTURE.md`, `DATABASE.md`, `BUSINESS_RULES.md`, `PROJECT_STATUS.md`, `CHANGELOG.md`)
-- [x] Validação de `npm install`, `npm run typecheck` e `npm run build`
+- [x] **Etapa 1:** Análise do legado, limpeza, estrutura React+Vite+TS+Tailwind, UI base, layouts e 6 docs (`npm run typecheck` + `npm run build` OK)
+- [x] **Etapa 2 (Código & Migrations):** `supabase/config.toml` (PostgreSQL 17), migrations `000001` e `000002`, `database.types.ts`, `AuthProvider`, login/reset/logout reais e `ProtectedRoute` com checagem em `public.admin_users`
+- [x] Vínculo local `supabase link --project-ref mzuajnmnxvcxfvolpkbe` (`db_reserva_mesas`)
+- [ ] Aplicar migrations no banco remoto (via `supabase db push` em rede com porta `5432` liberada ou SQL Editor) e criar/vincular usuário owner no Supabase Auth
 
 ## Roteiro das 16 Etapas
 
 1. **[Concluída]** Análise e estrutura inicial
-2. **[Pendente]** Supabase e autenticação
+2. **[Em finalização — falta aplicar migrations remotas]** Supabase e autenticação
 3. **[Pendente]** Configurações do restaurante
 4. **[Pendente]** Localizações e mesas
 5. **[Pendente]** Horários de funcionamento
@@ -54,10 +50,12 @@
 
 ## Pendências / Bloqueios Atuais
 
-- **Etapa 2:** criação de um novo projeto Supabase independente pelo proprietário/usuário e preenchimento de `.env.local` (`VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`).
-- **Observação de dependências:** `npm audit` reportou 4 alertas (1 moderado, 1 alto, 2 críticos) e aviso de `recharts@2.x` depreciado; revisar quando formos conectar o dashboard/testes (sem rodar `--force` às cegas).
+- **Execução remota das migrations da Etapa 2:** `supabase db push` travou em `Initialising login role...` e `Test-NetConnection` para `aws-0-us-west-2.pooler.supabase.com:5432` não respondeu nesta rede. Aplicar via SQL Editor do Supabase ou em rede com porta `5432` liberada.
+- **Usuário inicial:** criar `devfernandohsilva@gmail.com` em Supabase Auth → Users e executar `SELECT public.link_initial_owner('devfernandohsilva@gmail.com', 'Fernando');`.
+- **Variáveis na Vercel:** cadastrar `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no projeto conectado à Vercel e adicionar a URL da Vercel em Supabase Auth → Redirect URLs.
+- **Observação de dependências:** `npm audit` reportou 4 alertas (1 moderado, 1 alto, 2 críticos) e aviso de `recharts@2.x` depreciado; revisar nas Etapas 14/16.
 
 ## Próximos Passos
 
-1. Receber as configurações do novo projeto Supabase (ou criar as migrations primeiro para execução no SQL Editor).
-2. Iniciar a **Etapa 2: Supabase e Autenticação**.
+1. Confirmar aplicação das migrations `000001` e `000002` + login real em `/admin/login`.
+2. Iniciar a **Etapa 3: Configurações do Restaurante** (nome, logo via Storage, descrição, endereço, WhatsApp, paleta dinâmica, fuso horário e parâmetros gerais).

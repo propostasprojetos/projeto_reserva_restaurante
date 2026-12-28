@@ -1,26 +1,30 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
+import { AuthProvider } from '@/features/auth/auth-context';
 import { PublicLayout } from '@/components/layout/public-layout';
 import { AdminLayout } from '@/components/layout/admin-layout';
 import { ProtectedRoute } from '@/components/layout/protected-route';
 import { BookingHomePage } from '@/pages/public/booking-home-page';
 import { PrivacyPolicyPage } from '@/pages/public/privacy-policy-page';
 import { AdminLoginPage } from '@/pages/admin/admin-login-page';
+import { AdminResetPasswordPage } from '@/pages/admin/admin-reset-password-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
 export function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        {/* Portal público */}
-        <Route element={<PublicLayout />}>
-          <Route path="/" element={<BookingHomePage />} />
-          <Route path="/privacidade" element={<PrivacyPolicyPage />} />
-        </Route>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Portal público */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<BookingHomePage />} />
+            <Route path="/privacidade" element={<PrivacyPolicyPage />} />
+          </Route>
 
-        {/* Autenticação administrativa */}
-        <Route path="/admin/login" element={<AdminLoginPage />} />
+          {/* Autenticação administrativa */}
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin/redefinir-senha" element={<AdminResetPasswordPage />} />
 
         {/* Painel administrativo protegido */}
         <Route
@@ -124,8 +128,9 @@ export function App() {
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-      <Toaster richColors position="top-right" />
-    </BrowserRouter>
+        </Routes>
+        <Toaster richColors position="top-right" />
+      </BrowserRouter>
+    </AuthProvider>
   );
 }

@@ -1,6 +1,6 @@
 # Banco de Dados (Supabase / PostgreSQL)
 
-> **Status:** modelagem planejada. As migrations SQL serão criadas e aplicadas na **Etapa 2** em um novo projeto Supabase totalmente independente do SaaS antigo.
+> **Status:** migrations `20261228000001_initial_schema.sql` e `20261228000002_bootstrap_restaurant.sql` criadas em `supabase/migrations/` na **Etapa 2** para o novo projeto Supabase independente.
 
 ## 1. Entidades Planejadas
 

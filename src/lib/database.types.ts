@@ -1,0 +1,237 @@
+export type AdminRole = 'owner' | 'manager' | 'staff';
+export type ApprovalMode = 'auto' | 'manual';
+export type CapacityMode = 'location' | 'table';
+export type EntityStatus = 'active' | 'inactive' | 'archived';
+export type BlockScope = 'full_day' | 'time_range' | 'date_range' | 'location';
+export type ReservationStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'cancelled'
+  | 'completed'
+  | 'no_show'
+  | 'expired';
+
+export type RestaurantRow = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  logo_url: string | null;
+  address: string | null;
+  phone: string | null;
+  whatsapp_number: string | null;
+  whatsapp_template: string | null;
+  primary_color: string;
+  accent_color: string;
+  background_color: string;
+  surface_color: string;
+  text_muted_color: string;
+  timezone: string;
+  approval_mode: ApprovalMode;
+  pending_expiration_minutes: number;
+  capacity_mode: CapacityMode;
+  default_duration_min: number;
+  slot_interval_min: number;
+  min_advance_min: number;
+  max_advance_days: number;
+  low_availability_threshold: number;
+  privacy_policy_text: string | null;
+  data_retention_days: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type AdminUserRow = {
+  id: string;
+  restaurant_id: string;
+  email: string;
+  full_name: string;
+  role: AdminRole;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type LocationRow = {
+  id: string;
+  restaurant_id: string;
+  name: string;
+  description: string | null;
+  max_capacity: number;
+  status: EntityStatus;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export type TableRow = {
+  id: string;
+  restaurant_id: string;
+  location_id: string;
+  code: string;
+  seats: number;
+  min_seats: number;
+  status: EntityStatus;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type OperatingHourRow = {
+  id: string;
+  restaurant_id: string;
+  day_of_week: number;
+  open_time: string;
+  close_time: string;
+  slot_step_min: number | null;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type CapacityRuleRow = {
+  id: string;
+  restaurant_id: string;
+  enable_max_reservations_per_day: boolean;
+  max_reservations_per_day: number | null;
+  enable_max_guests_per_day: boolean;
+  max_guests_per_day: number | null;
+  enable_max_guests_per_res: boolean;
+  max_guests_per_reservation: number;
+  enable_max_reservations_per_slot: boolean;
+  max_reservations_per_slot: number | null;
+  enable_max_concurrent_guests: boolean;
+  max_concurrent_guests: number;
+  enable_location_capacity: boolean;
+  enable_table_capacity: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type RuleExceptionRow = {
+  id: string;
+  restaurant_id: string;
+  exception_date: string;
+  location_id: string | null;
+  max_reservations_per_day: number | null;
+  max_guests_per_day: number | null;
+  max_guests_per_reservation: number | null;
+  max_reservations_per_slot: number | null;
+  max_concurrent_guests: number | null;
+  location_max_capacity: number | null;
+  notes: string | null;
+  active: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type BlockRow = {
+  id: string;
+  restaurant_id: string;
+  scope: BlockScope;
+  location_id: string | null;
+  start_date: string;
+  end_date: string;
+  start_time: string | null;
+  end_time: string | null;
+  reason: string;
+  active: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type ReservationRow = {
+  id: string;
+  restaurant_id: string;
+  protocol: string;
+  location_id: string;
+  table_id: string | null;
+  customer_name: string;
+  customer_phone: string;
+  customer_email: string | null;
+  notes: string | null;
+  party_size: number;
+  reservation_date: string;
+  start_at: string;
+  end_at: string;
+  duration_min: number;
+  status: ReservationStatus;
+  expires_at: string | null;
+  source: 'public' | 'admin';
+  idempotency_key: string | null;
+  cancelled_by: 'customer' | 'admin' | 'system' | null;
+  cancellation_reason: string | null;
+  lgpd_consent_at: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  archived_at: string | null;
+}
+
+export type ReservationHistoryRow = {
+  id: string;
+  reservation_id: string;
+  restaurant_id: string;
+  previous_status: string | null;
+  new_status: string;
+  changed_by: string | null;
+  change_summary: string | null;
+  created_at: string;
+}
+
+export type AuditLogRow = {
+  id: string;
+  restaurant_id: string;
+  user_id: string | null;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  metadata: Record<string, unknown>;
+  created_at: string;
+}
+
+export type PrivacyRequestRow = {
+  id: string;
+  restaurant_id: string;
+  requester_name: string;
+  requester_contact: string;
+  request_type: 'access' | 'correction' | 'anonymization' | 'deletion' | 'other';
+  status: 'open' | 'in_progress' | 'resolved' | 'rejected';
+  notes: string | null;
+  handled_by: string | null;
+  created_at: string;
+  resolved_at: string | null;
+}
+
+type TableDef<Row, Insert = Partial<Row>, Update = Partial<Row>> = {
+  Row: Row;
+  Insert: Insert;
+  Update: Update;
+  Relationships: [];
+};
+
+export interface Database {
+  public: {
+    Tables: {
+      restaurants: TableDef<RestaurantRow>;
+      admin_users: TableDef<AdminUserRow>;
+      locations: TableDef<LocationRow>;
+      tables: TableDef<TableRow>;
+      operating_hours: TableDef<OperatingHourRow>;
+      capacity_rules: TableDef<CapacityRuleRow>;
+      rule_exceptions: TableDef<RuleExceptionRow>;
+      blocks: TableDef<BlockRow>;
+      reservations: TableDef<ReservationRow>;
+      reservation_history: TableDef<ReservationHistoryRow>;
+      audit_logs: TableDef<AuditLogRow>;
+      privacy_requests: TableDef<PrivacyRequestRow>;
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+    Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
+  };
+}
