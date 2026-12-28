@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   SISTEMA DE TOKENS EM 2 CAMADAS
+   Adaptado do padrão visual de referência para a identidade contemporânea
+   do restaurante (personalizável dinamicamente via painel admin).
+   ===================================================================== */
+
+:root {
+  /* Camada 1 — Paleta padrão do restaurante */
+  --brand-primary: #173d32;
+  --brand-primary-hover: #112f26;
+  --brand-primary-foreground: #ffffff;
+  --brand-accent: #c9a45c;
+  --brand-accent-hover: #b69047;
+  --brand-accent-foreground: #173d32;
+
+  /* Neutros */
+  --bg-page: #f7f7f2;
+  --bg-surface: #ffffff;
+  --bg-muted: #efefea;
+  --text-primary: #1c2421;
+  --text-secondary: #5c6662;
+  --border-color: #e2e4de;
+
+  /* Semântica de disponibilidade do calendário */
+  --status-available-bg: #e7f6ee;
+  --status-available-text: #146c43;
+  --status-available-border: #b7e4c7;
+
+  --status-low-bg: #fff6db;
+  --status-low-text: #946200;
+  --status-low-border: #f5d88a;
+
+  --status-full-bg: #fdecec;
+  --status-full-text: #b42318;
+  --status-full-border: #f5c2c0;
+
+  --status-closed-bg: #eff1f0;
+  --status-closed-text: #626b67;
+  --status-closed-border: #d5dad7;
+
+  /* Camada 2 — Tokens semânticos */
+  --background: var(--bg-page);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-foreground);
+  --accent: var(--brand-accent);
+  --accent-foreground: var(--brand-accent-foreground);
+  --secondary: var(--bg-muted);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-muted);
+  --muted-foreground: var(--text-secondary);
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --border: var(--border-color);
+  --input: #d7dad4;
+  --ring: var(--brand-accent);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-available-bg: var(--status-available-bg);
+  --color-available-text: var(--status-available-text);
+  --color-available-border: var(--status-available-border);
+
+  --color-low-bg: var(--status-low-bg);
+  --color-low-text: var(--status-low-text);
+  --color-low-border: var(--status-low-border);
+
+  --color-full-bg: var(--status-full-bg);
+  --color-full-text: var(--status-full-text);
+  --color-full-border: var(--status-full-border);
+
+  --color-closed-bg: var(--status-closed-bg);
+  --color-closed-text: var(--status-closed-text);
+  --color-closed-border: var(--status-closed-border);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
