@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 9: Gerenciamento de Reservas** (e fluxo operacional da **Etapa 10: Aprovação Manual/Automática**) — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e enviada ao GitHub! Pronto para avançar à **Etapa 11: Bloqueios e Exceções**.
+**Etapa 11: Bloqueios e Exceções** — concluída, validada (`13/13` testes, `typecheck` e `build` OK) e enviada ao GitHub! Pronto para a **Etapa 12: Dashboard, Relatórios e Calendário Administrativo**.
 
 ## Etapas Concluídas / Em Andamento
 
@@ -15,8 +15,9 @@
 - [x] **Etapa 6:** Migration `000004` aplicada + `/admin/regras` + testes A/B/C
 - [x] **Etapa 7:** Calendário público real (`AvailabilityCalendar`)
 - [x] **Etapa 8:** Formulário público ponta a ponta, protocolo e WhatsApp
-- [x] **Etapa 9:** `/admin/reservas` completo (busca, filtros, ordenação, paginação, criação/edição transacional, aprovação com revalidação, cancelamento com motivo, comparecimento/no-show, WhatsApp e histórico)
-- [x] **Etapa 10:** Modos automático e manual (`approval_mode`), expiração automática via `expire_pending_reservations` e revalidação sob lock na aprovação já integrados nas Etapas 3, 6, 8 e 9
+- [x] **Etapa 9:** `/admin/reservas` completo
+- [x] **Etapa 10:** Aprovação manual e automática com expiração e revalidação
+- [x] **Etapa 11:** `/admin/bloqueios` (dia inteiro, horário, intervalo, localização com alerta de reservas impactadas sem cancelar automaticamente + exceções por data)
 
 ## Roteiro das 16 Etapas
 
@@ -30,7 +31,7 @@
 8. **[Concluída]** Formulário de reserva
 9. **[Concluída]** Gerenciamento de reservas
 10. **[Concluída]** Aprovação manual e automática
-11. **[Pendente]** Bloqueios e exceções
+11. **[Concluída]** Bloqueios e exceções
 12. **[Pendente]** Dashboard e relatórios
 13. **[Pendente]** WhatsApp
 14. **[Pendente]** Segurança e LGPD
@@ -60,4 +61,4 @@
 
 ## Próximos Passos
 
-1. Iniciar a **Etapa 11: Bloqueios e Exceções** (bloqueio de dia inteiro, horário, intervalo de datas ou localização com alerta de reservas impactadas sem cancelamento automático + regras personalizadas por data).
+1. Iniciar a **Etapa 12: Dashboard, Relatórios e Calendário Administrativo** (KPIs reais, gráficos Recharts, exportação CSV segura e calendário admin com visões diária, semanal e mensal).

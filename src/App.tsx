@@ -13,6 +13,7 @@ import { AdminLocationsPage } from '@/pages/admin/admin-locations-page';
 import { AdminSchedulePage } from '@/pages/admin/admin-schedule-page';
 import { AdminRulesPage } from '@/pages/admin/admin-rules-page';
 import { AdminReservationsPage } from '@/pages/admin/admin-reservations-page';
+import { AdminBlocksPage } from '@/pages/admin/admin-blocks-page';
 import { AdminModulePlaceholderPage } from '@/pages/admin/admin-module-placeholder-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
@@ -64,16 +65,7 @@ export function App() {
           <Route path="localizacoes" element={<AdminLocationsPage />} />
           <Route path="horarios" element={<AdminSchedulePage />} />
           <Route path="regras" element={<AdminRulesPage />} />
-          <Route
-            path="bloqueios"
-            element={
-              <AdminModulePlaceholderPage
-                title="Bloqueios e Exceções"
-                description="Bloqueio de datas, horários ou localizações e exceções de capacidade por data."
-                stage="Etapa 11"
-              />
-            }
-          />
+          <Route path="bloqueios" element={<AdminBlocksPage />} />
           <Route
             path="auditoria"
             element={

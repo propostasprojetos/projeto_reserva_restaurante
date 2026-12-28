@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.11.0] - 2026-12-28
+
+### Adicionado
+- Página `/admin/bloqueios` com duas abas:
+  - **Bloqueios:** dia inteiro, horário específico, intervalo de datas ou localização, motivo, reabertura/reativação/exclusão, alerta automático quando existem reservas ativas impactadas (sem cancelar automaticamente) e invalidação imediata do calendário público.
+  - **Exceções por data:** sobrescrita granular de qualquer limite (global ou por localização) com validação de unicidade (`23505`).
+- Auditoria de todas as alterações em `public.audit_logs`.
+
 ## [0.9.0] - 2026-12-28
 
 ### Adicionado
