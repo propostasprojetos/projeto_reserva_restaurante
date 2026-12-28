@@ -375,6 +375,34 @@ export interface Database {
         };
         Returns: ReservationRpcResponse;
       };
+      submit_privacy_request: {
+        Args: {
+          p_restaurant_id: string;
+          p_requester_name: string;
+          p_contact: string;
+          p_request_type: string;
+          p_notes?: string | null;
+        };
+        Returns: {
+          ok: boolean;
+          id?: string;
+          message?: string;
+        };
+      };
+      admin_anonymize_expired_data: {
+        Args: {
+          p_restaurant_id: string;
+          p_dry_run?: boolean;
+        };
+        Returns: {
+          ok: boolean;
+          dry_run?: boolean;
+          retention_days?: number;
+          cutoff_date?: string;
+          affected_count?: number;
+          message?: string;
+        };
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

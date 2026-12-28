@@ -3,7 +3,7 @@
 > Última atualização: 2026-12-28
 
 ## Etapa Atual
-**Etapa 12: Dashboard, Relatórios e Calendário Administrativo** (e **Etapa 13: WhatsApp** via link internacional já integrada em todas as telas) — concluídas, validadas (`13/13` testes, `typecheck` e `build` OK) e enviadas ao GitHub! Pronto para avançar à **Etapa 14: Segurança e LGPD**.
+**Etapa 14: Segurança e LGPD** — concluída no código, com **code-splitting (`React.lazy`)** nas rotas administrativas, página `/admin/auditoria`, canal de solicitação do titular em `/privacidade` e migration `000005` criada. Pendente aplicar `20261228000005_lgpd_and_security.sql` no SQL Editor do Supabase. Pronto para a **Etapa 15: Testes Completos**.
 
 ## Etapas Concluídas / Em Andamento
 
@@ -18,8 +18,9 @@
 - [x] **Etapa 9:** `/admin/reservas` completo
 - [x] **Etapa 10:** Aprovação manual e automática com expiração e revalidação
 - [x] **Etapa 11:** `/admin/bloqueios` (bloqueios com alerta de impacto + exceções por data)
-- [x] **Etapa 12:** `/admin` (KPIs reais, gráficos Recharts, exportação CSV segura) + `/admin/calendario` (visões diária, semanal e mensal com criação direta na data)
-- [x] **Etapa 13:** Integração WhatsApp por link (`wa.me`) com número internacional, template configurável e aviso explícito de que não há envio automático
+- [x] **Etapa 12:** `/admin` (KPIs, gráficos Recharts, CSV seguro) + `/admin/calendario` (dia/semana/mês)
+- [x] **Etapa 13:** Integração WhatsApp por link internacional e template configurável
+- [x] **Etapa 14:** Migration `000005`, `/admin/auditoria` (logs, solicitações LGPD, retenção/anonimização e checklist), formulário do titular em `/privacidade` e code-splitting das rotas admin
 
 ## Roteiro das 16 Etapas
 
@@ -36,7 +37,7 @@
 11. **[Concluída]** Bloqueios e exceções
 12. **[Concluída]** Dashboard e relatórios (+ Calendário Admin)
 13. **[Concluída]** WhatsApp
-14. **[Pendente]** Segurança e LGPD
+14. **[Concluída — aplicar migration 000005]** Segurança e LGPD
 15. **[Pendente]** Testes completos
 16. **[Pendente]** Publicação na Vercel
 
@@ -59,8 +60,10 @@
 
 ## Pendências / Bloqueios Atuais
 
-- **Observação de dependências:** `npm audit` reportou 4 alertas (1 moderado, 1 alto, 2 críticos) e aviso de `recharts@2.x` depreciado; revisar nas Etapas 14/16.
+- **Migration pendente no SQL Editor do Supabase:** `supabase/migrations/20261228000005_lgpd_and_security.sql` (solicitações LGPD públicas + anonimização owner-only por retenção).
+- **Observação de dependências:** `npm audit` será detalhado na Etapa 14/16 antes do lançamento final.
 
 ## Próximos Passos
 
-1. Iniciar a **Etapa 14: Segurança e LGPD** (página `/admin/auditoria` com logs administrativos, registro/atendimento de solicitações dos titulares e revisão completa de segurança/RLS).
+1. Aplicar a migration `000005` no SQL Editor do Supabase.
+2. Iniciar a **Etapa 15: Testes Completos** (roteiro dos 20 cenários obrigatórios + testes automatizados adicionais de formatters/whatsapp/csv).

@@ -1,6 +1,6 @@
 # Banco de Dados (Supabase / PostgreSQL)
 
-> **Status:** migrations `20261228000001_initial_schema.sql` e `20261228000002_bootstrap_restaurant.sql` criadas em `supabase/migrations/` na **Etapa 2** para o novo projeto Supabase independente.
+> **Status:** migrations `000001` a `000005` criadas em `supabase/migrations/` para o projeto Supabase independente `db_reserva_mesas`.
 
 ## 1. Entidades Planejadas
 

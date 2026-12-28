@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
+## [0.14.0] - 2026-12-28
+
+### Adicionado
+- Migration `20261228000005_lgpd_and_security.sql` com RPC pública `submit_privacy_request` (sem leitura anônima) e RPC owner-only `admin_anonymize_expired_data` (com simulação dry-run e preservação de métricas).
+- Página `/admin/auditoria` (`AdminAuditPage`) com 3 abas: Logs de auditoria (busca, filtro por entidade, detalhes JSON), Solicitações LGPD (cadastro manual e fluxo de status) e Retenção/Checklist de segurança.
+- Canal público de solicitação do titular (com honeypot anti-spam) em `/privacidade`.
+- Code-splitting (`React.lazy` + `Suspense`) em todas as rotas administrativas em `src/App.tsx`.
+
 ## [0.12.0] - 2026-12-28
 
 ### Adicionado
